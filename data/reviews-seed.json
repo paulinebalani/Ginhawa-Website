@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "Maya S.",
+    "bagType": "Tote",
+    "rating": 5,
+    "text": "The Alder Leather Tote is even better in person — it holds its shape all day and the leather is only getting richer with wear. Fits my 13\" laptop with room to spare.",
+    "image": null,
+    "date": "2026-08-14T09:20:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "James R.",
+    "bagType": "Backpack",
+    "rating": 5,
+    "text": "Bought the Rowan Canvas Backpack for my commute and it's been flawless — padded sleeve actually protects my laptop, and the canvas has shrugged off two rainy mornings so far.",
+    "image": null,
+    "date": "2026-07-29T15:05:00.000Z"
+  },
+  {
+    "id": 3,
+    "name": "Dani K.",
+    "bagType": "Duffel",
+    "rating": 4,
+    "text": "The Denali Weekend Duffel is roomy and well-built. Only wish the shoulder strap padding were a bit thicker for longer walks through the airport, but overall very happy with it.",
+    "image": null,
+    "date": "2026-07-02T11:40:00.000Z"
+  },
+  {
+    "id": 4,
+    "name": "Priya M.",
+    "bagType": "Crossbody",
+    "rating": 5,
+    "text": "The Sable Mini Crossbody is the perfect size for a night out — fits my phone, cards, and lipstick with zero bulk. Adjustable strap makes it easy to wear across my body or shoulder.",
+    "image": null,
+    "date": "2026-06-18T18:12:00.000Z"
+  },
+  {
+    "id": 5,
+    "name": "Leo T.",
+    "bagType": "Satchel",
+    "rating": 3,
+    "text": "Beautiful satchel and the hardware feels premium, but I found the detachable strap a touch short for crossbody wear. Comfortable as a top-handle bag though, and customer service was helpful.",
+    "image": null,
+    "date": "2026-06-03T08:50:00.000Z"
+  }
+]

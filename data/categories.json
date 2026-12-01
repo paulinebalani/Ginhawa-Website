@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Backpack",
+    "image": "photos/backpackrbgcat.png"
+  },
+  {
+    "id": 2,
+    "name": "Tote",
+    "image": "photos/toterbgcat.png"
+  },
+  {
+    "id": 3,
+    "name": "Crossbody",
+    "image": "photos/crossbodyrbgcat.png"
+  },
+  {
+    "id": 4,
+    "name": "Clutch",
+    "image": "photos/clutchrbgcat.png"
+  },
+  {
+    "id": 5,
+    "name": "Satchel",
+    "image": "photos/satchelrbgcat.png"
+  },
+  {
+    "id": 6,
+    "name": "Hobo",
+    "image": "photos/hoborbgcat.png"
+  },
+  {
+    "id": 7,
+    "name": "Duffel",
+    "image": "photos/dufpopular.png"
+  }
+]

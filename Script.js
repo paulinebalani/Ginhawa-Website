@@ -1,7 +1,8 @@
 /* =============================================================
    Ginhawá — APPLICATION SCRIPT
-   A front-end-only e-commerce app. No backend: everything that
-   needs to survive a refresh is saved in localStorage.
+   E-commerce front end. Accounts, carts, wishlists, orders, stock,
+   reviews, contact messages and newsletter sign-ups are saved on the
+   Flask server (see app.py) through the /api endpoints.
 
    Contents (search "SECTION:" to jump around):
      1.  Product database
@@ -464,21 +465,12 @@ function saveJSON(key, value) {
 }
 
 const state = {
-  cart: loadJSON(STORAGE_KEYS.CART, []),
-  wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),
-  users: loadJSON(STORAGE_KEYS.USERS, []),
-  session: loadJSON(STORAGE_KEYS.SESSION, null),
-  orders: loadJSON(STORAGE_KEYS.ORDERS, []),
-  reviews: loadJSON(STORAGE_KEYS.REVIEWS, DEFAULT_REVIEWS),
+  cart: loadJSON(STORAGE_KEYS.CART, []),          // guests: kept in this browser until they log in
+  wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),  // logged-in customers: kept on the server
+  user: null,                                     // { name, email } once logged in
+  orders: [],                                     // the logged-in customer's orders (from the server)
+  reviews: DEFAULT_REVIEWS.slice(),               // replaced by the server's reviews on load
 };
-
-// Apply any stock changes from previous orders (persisted separately
-// from the product database, which is redeclared fresh on every load)
-const stockOverrides = loadJSON(STORAGE_KEYS.STOCK, {});
-Object.keys(stockOverrides).forEach((id) => {
-  const product = getProductById(id);
-  if (product) product.stock = stockOverrides[id];
-});
 
 // Carts saved before sizes were removed: drop the size and merge any
 // lines that now share the same product + color.
@@ -500,17 +492,98 @@ Object.keys(stockOverrides).forEach((id) => {
   saveJSON(STORAGE_KEYS.CART, state.cart);
 })();
 
-const saveCart = () => saveJSON(STORAGE_KEYS.CART, state.cart);
-const saveWishlist = () => saveJSON(STORAGE_KEYS.WISHLIST, state.wishlist);
-const saveUsers = () => saveJSON(STORAGE_KEYS.USERS, state.users);
-const saveSession = () => saveJSON(STORAGE_KEYS.SESSION, state.session);
-const saveOrders = () => saveJSON(STORAGE_KEYS.ORDERS, state.orders);
-const saveReviews = () => saveJSON(STORAGE_KEYS.REVIEWS, state.reviews);
-const saveStock = () => {
-  const map = {};
-  PRODUCTS.forEach((p) => { map[p.id] = p.stock; });
-  saveJSON(STORAGE_KEYS.STOCK, map);
+// ---- Server connection --------------------------------------------------
+// Throws an Error whose message is safe to show to the customer.
+async function api(path, method = 'GET', body) {
+  let res;
+  try {
+    res = await fetch('/api' + path, {
+      method,
+      credentials: 'same-origin',
+      headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (err) {
+    throw new Error('Could not reach the server. Please try again.');
+  }
+  let data = null;
+  try { data = await res.json(); } catch (err) { /* empty body */ }
+  if (!res.ok) {
+    const e = new Error((data && data.error) || 'Something went wrong. Please try again.');
+    e.status = res.status;
+    e.fields = (data && data.fields) || {};
+    throw e;
+  }
+  return data;
+}
+
+// Logged-in customers keep cart + wishlist on the server (saved one request at a time, in order);
+// guests keep them in this browser until they log in.
+const syncQueue = {};
+function syncToServer(path, value) {
+  syncQueue[path] = (syncQueue[path] || Promise.resolve())
+    .then(() => api(path, 'PUT', value))
+    .catch((err) => console.warn('Could not save to the server:', err.message));
+}
+const saveCart = () => {
+  if (state.user) syncToServer('/cart', state.cart.map((l) => ({ productId: l.productId, color: l.color, qty: l.qty })));
+  else saveJSON(STORAGE_KEYS.CART, state.cart);
 };
+const saveWishlist = () => {
+  if (state.user) syncToServer('/wishlist', state.wishlist);
+  else saveJSON(STORAGE_KEYS.WISHLIST, state.wishlist);
+};
+
+function applyStock(map) {
+  Object.keys(map).forEach((id) => {
+    const product = getProductById(id);
+    if (product) product.stock = map[id];
+  });
+}
+async function refreshStock() {
+  try { applyStock(await api('/stock')); } catch (err) { /* keep the last known numbers */ }
+}
+
+function clearGuestStorage() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.CART);
+    localStorage.removeItem(STORAGE_KEYS.WISHLIST);
+  } catch (err) { /* ignore */ }
+}
+
+// Load the logged-in customer's cart, wishlist and orders. After a login/registration the guest's
+// cart and wishlist (if any) are merged into the account.
+async function loadAccountData(mergeGuest) {
+  const [serverCart, serverWishlist, orders] = await Promise.all([api('/cart'), api('/wishlist'), api('/orders')]);
+  const cart = serverCart.map((l) => ({ key: l.key, productId: l.productId, color: l.color, qty: l.qty }));
+  const wishlist = serverWishlist.slice();
+  const hadGuestItems = mergeGuest && (state.cart.length > 0 || state.wishlist.length > 0);
+  if (mergeGuest) {
+    state.cart.forEach((g) => {
+      const existing = cart.find((l) => l.key === g.key);
+      if (existing) existing.qty += g.qty; else cart.push({ ...g });
+    });
+    state.wishlist.forEach((id) => { if (!wishlist.includes(id)) wishlist.push(id); });
+  }
+  state.cart = cart;
+  state.wishlist = wishlist;
+  state.orders = orders;
+  clearGuestStorage();
+  if (hadGuestItems) { saveCart(); saveWishlist(); }
+}
+
+// Runs once when the page opens: stock, reviews, and (if already logged in) the account data.
+async function hydrateFromServer() {
+  try {
+    const [stock, reviews, me] = await Promise.all([api('/stock'), api('/reviews'), api('/me')]);
+    applyStock(stock);
+    state.reviews = reviews;
+    state.user = me;
+    if (me) await loadAccountData(false);
+  } catch (err) {
+    state.serverError = err.message;
+  }
+}
 
 /* ------------------------------------------------------------
    SECTION 4: Cart logic
@@ -746,8 +819,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let pendingRedirect = null; // where to send the user after a successful login
 
 function getCurrentUser() {
-  if (!state.session) return null;
-  return state.users.find((u) => u.email === state.session) || null;
+  return state.user || null;
 }
 
 function setFieldError(fieldId, message) {
@@ -758,30 +830,37 @@ function setFieldError(fieldId, message) {
   if (fieldWrap) fieldWrap.classList.toggle('has-error', Boolean(message));
 }
 
-function registerUser(name, email, password, confirm) {
+async function registerUser(name, email, password, confirm) {
   let ok = true;
   setFieldError('registerName', ''); setFieldError('registerEmail', '');
   setFieldError('registerPassword', ''); setFieldError('registerConfirm', '');
 
   if (!name.trim()) { setFieldError('registerName', 'Please enter your name.'); ok = false; }
   if (!EMAIL_RE.test(email)) { setFieldError('registerEmail', 'Enter a valid email address.'); ok = false; }
-  else if (state.users.some((u) => u.email === email.toLowerCase())) {
-    setFieldError('registerEmail', 'An account with this email already exists.'); ok = false;
-  }
   if (password.length < 6) { setFieldError('registerPassword', 'Use at least 6 characters.'); ok = false; }
   if (confirm !== password) { setFieldError('registerConfirm', 'Passwords do not match.'); ok = false; }
 
   if (!ok) return false;
 
-  state.users.push({ name: name.trim(), email: email.toLowerCase(), password: btoa(password) });
-  saveUsers();
-  state.session = email.toLowerCase();
-  saveSession();
+  try {
+    state.user = await api('/register', 'POST', { name: name.trim(), email, password, confirm });
+  } catch (err) {
+    const f = err.fields || {};
+    if (f.name) setFieldError('registerName', f.name);
+    if (f.email) setFieldError('registerEmail', f.email);
+    if (f.password) setFieldError('registerPassword', f.password);
+    if (f.confirm) setFieldError('registerConfirm', f.confirm);
+    if (!Object.keys(f).length) toast(err.message, 'error');
+    return false;
+  }
+  try { await loadAccountData(true); } catch (err) { console.warn(err.message); }
+  updateHeaderCounts();
+  refreshAllWishlistButtons();
   toast(`Welcome, ${name.trim()}!`, 'success');
   return true;
 }
 
-function loginUser(email, password) {
+async function loginUser(email, password) {
   let ok = true;
   setFieldError('loginEmail', ''); setFieldError('loginPassword', '');
 
@@ -789,22 +868,31 @@ function loginUser(email, password) {
   if (!password) { setFieldError('loginPassword', 'Enter your password.'); ok = false; }
   if (!ok) return false;
 
-  const user = state.users.find((u) => u.email === email.toLowerCase());
-  if (!user || user.password !== btoa(password)) {
-    setFieldError('loginPassword', 'Incorrect email or password.');
-    toast('Incorrect email or password.', 'error');
+  try {
+    state.user = await api('/login', 'POST', { email, password });
+  } catch (err) {
+    if (err.status === 401) setFieldError('loginPassword', 'Incorrect email or password.');
+    toast(err.message, 'error');
     return false;
   }
-
-  state.session = user.email;
-  saveSession();
-  toast(`Welcome back, ${user.name}!`, 'success');
+  try { await loadAccountData(true); } catch (err) { console.warn(err.message); }
+  updateHeaderCounts();
+  refreshAllWishlistButtons();
+  toast(`Welcome back, ${state.user.name}!`, 'success');
   return true;
 }
 
-function logoutUser() {
-  state.session = null;
-  saveSession();
+async function logoutUser() {
+  try { await api('/logout', 'POST', {}); } catch (err) { /* sign out on this device anyway */ }
+  state.user = null;
+  state.cart = [];
+  state.wishlist = [];
+  state.orders = [];
+  cartSelection.clear();
+  cartSelectionSeen.clear();
+  clearGuestStorage();
+  updateHeaderCounts();
+  refreshAllWishlistButtons();
   toast('Logged out.', 'success');
   location.hash = 'home';
 }
@@ -1545,26 +1633,35 @@ function placeOrder() {
   btn.classList.add('is-loading');
   btn.disabled = true;
 
-  setTimeout(() => {
-    const order = {
-      id: `MC${Date.now().toString().slice(-8)}`,
-      userEmail: getCurrentUser().email,
-      date: new Date().toISOString(),
-      status: 'Confirmed',
-      items: items.map((l) => ({ productId: l.productId, name: l.product.name, color: l.color, qty: l.qty, price: l.product.price })),
-      subtotal, shipping, total,
-      shippingInfo: checkoutData.shipping,
-      payment: checkoutData.payment,
-    };
+  (async () => {
+    let order;
+    try {
+      order = await api('/orders', 'POST', {
+        items: items.map((l) => ({ productId: l.productId, color: l.color, qty: l.qty })),
+        shipping: checkoutData.shipping,
+        payment: checkoutData.payment,
+      });
+    } catch (err) {
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+      if (err.status === 401) {
+        state.user = null;
+        requireLoginOrRedirect('checkout');
+        return;
+      }
+      await refreshStock();
+      if (err.status === 409) {
+        validateCartAgainstStock();
+        renderCheckoutSummary();
+        if (checkoutStep === 'review') renderReviewStep();
+      }
+      toast(err.message, 'error');
+      return;
+    }
 
-    // Decrement stock and persist it
-    items.forEach((l) => {
-      l.product.stock = Math.max(0, l.product.stock - l.qty);
-    });
-    saveStock();
-
+    // The server has already saved the order and lowered the stock.
     state.orders.push(order);
-    saveOrders();
+    await refreshStock();
 
     // Only remove the purchased (selected) lines — anything left unselected
     // stays in the cart.
@@ -1583,7 +1680,7 @@ function placeOrder() {
 
     toast('Order placed! Check your confirmation below.', 'success');
     location.hash = 'confirmation';
-  }, 900);
+  })();
 }
 
 function renderConfirmationView(order) {
@@ -1862,8 +1959,8 @@ function initHeaderAndGlobalEvents() {
     e.preventDefault();
     const btn = $('#loginSubmitBtn');
     btn.classList.add('is-loading'); btn.disabled = true;
-    setTimeout(() => {
-      const ok = loginUser($('#loginEmail').value.trim(), $('#loginPassword').value);
+    setTimeout(async () => {
+      const ok = await loginUser($('#loginEmail').value.trim(), $('#loginPassword').value);
       btn.classList.remove('is-loading'); btn.disabled = false;
       if (ok) {
         $('#loginForm').reset();
@@ -1879,8 +1976,8 @@ function initHeaderAndGlobalEvents() {
     e.preventDefault();
     const btn = $('#registerSubmitBtn');
     btn.classList.add('is-loading'); btn.disabled = true;
-    setTimeout(() => {
-      const ok = registerUser(
+    setTimeout(async () => {
+      const ok = await registerUser(
         $('#registerName').value, $('#registerEmail').value,
         $('#registerPassword').value, $('#registerConfirm').value,
       );
@@ -2068,14 +2165,15 @@ function initReviewsForm() {
     const btn = $('#reviewSubmitBtn');
     btn.classList.add('is-loading'); btn.disabled = true;
 
-    setTimeout(() => {
-      state.reviews.push({
-        id: Date.now(),
-        name, bagType, rating, text,
-        image: reviewImageData,
-        date: new Date().toISOString(),
-      });
-      saveReviews();
+    setTimeout(async () => {
+      try {
+        const saved = await api('/reviews', 'POST', { name, bagType, rating, text, image: reviewImageData });
+        state.reviews.push(saved);
+      } catch (err) {
+        btn.classList.remove('is-loading'); btn.disabled = false;
+        toast(err.message, 'error');
+        return;
+      }
 
       btn.classList.remove('is-loading'); btn.disabled = false;
       form.reset();
@@ -2123,7 +2221,14 @@ function initContactForm() {
 
     const btn = $('#contactSubmitBtn');
     btn.classList.add('is-loading'); btn.disabled = true;
-    setTimeout(() => {
+    setTimeout(async () => {
+      try {
+        await api('/contact', 'POST', { name, email, subject: $('#contactSubject').value, message });
+      } catch (err) {
+        btn.classList.remove('is-loading'); btn.disabled = false;
+        toast(err.message, 'error');
+        return;
+      }
       btn.classList.remove('is-loading'); btn.disabled = false;
       form.reset();
       toast('Message sent — we will get back to you soon.', 'success');
@@ -2147,7 +2252,14 @@ function initNewsletterForm() {
 
     const btn = $('#newsletterSubmitBtn');
     btn.classList.add('is-loading'); btn.disabled = true;
-    setTimeout(() => {
+    setTimeout(async () => {
+      try {
+        await api('/newsletter', 'POST', { email });
+      } catch (err) {
+        btn.classList.remove('is-loading'); btn.disabled = false;
+        toast(err.message, 'error');
+        return;
+      }
       btn.classList.remove('is-loading'); btn.disabled = false;
       form.reset();
       toast(`Subscribed! Look out for updates at ${email}.`, 'success');
@@ -2699,7 +2811,8 @@ function initCheckoutLocationPicker() {
 /* ------------------------------------------------------------
    SECTION 14: Init
    ------------------------------------------------------------ */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await hydrateFromServer();
   updateHeaderCounts();
   initHeaderAndGlobalEvents();
   initHeroSlideshow();
@@ -2715,4 +2828,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initLifestyleMap();
   renderHome();
   renderRoute();
+  if (state.serverError) toast(state.serverError, 'error');
 });

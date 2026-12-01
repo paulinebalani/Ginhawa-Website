@@ -1,0 +1,1 @@
+# Ginhawá contact messages — one line per message: [time] name <email> | subject | message

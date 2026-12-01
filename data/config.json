@@ -1,0 +1,42 @@
+{
+  "currency": "PHP",
+  "currency_symbol": "₱",
+  "shipping": {
+    "standard_rate": 12,
+    "express_rate": 25,
+    "free_shipping_threshold": 150
+  },
+  "store": {
+    "name": "Ginhawá",
+    "email": "hello@ginhawa.com",
+    "phone": "+63 2 8888 1234",
+    "studio": "Sto. Tomas City, Batangas, Philippines",
+    "hours": "Mon–Fri, 9am–6pm PHT"
+  },
+  "promo_marquee": [
+    "Free Shipping on Orders Over ₱500",
+    "Full-Grain Leather, Hand-Finished",
+    "30-Day Easy Returns",
+    "New Arrivals Every Month"
+  ],
+  "hero_slides": [
+    {
+      "image": "photos/hero2.png",
+      "kicker": "The Autumn Edit",
+      "headline": "Carry it with quiet confidence",
+      "copy": "Full-grain leather, hand-finished hardware, and silhouettes built to outlast the season."
+    },
+    {
+      "image": "photos/hero3.png",
+      "kicker": "Everyday Carry",
+      "headline": "Backpacks made for motion",
+      "copy": "Padded, weatherproof, and cut for city commutes or weekend trails."
+    },
+    {
+      "image": "photos/hero1.png",
+      "kicker": "Weekend Away",
+      "headline": "Travel light, arrive elegant",
+      "copy": "Totes roomy enough for a long weekend, light enough to forget you're carrying them."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+GINHAWÁ — ORDER RECEIPT
+========================================
+Order:   MC08823127
+Date:    2026-12-01T07:07:03.127Z
+Status:  Confirmed
+Account: paulinebalani@gmail.com
+
+SHIP TO
+  Precious Pauline Balani
+  San Isidro Sur, City of Santo Tomas 4234
+  091234567891 | paulinebalani@gmail.com
+  Method: standard
+
+ITEMS
+  1 x Ladies' Backpack (Black) @ P1,890.00 = P1,890.00
+
+Subtotal: P1,890.00
+Shipping: P0.00
+TOTAL:    P1,890.00
+Payment:  Cash on Delivery
