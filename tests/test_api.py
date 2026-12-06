@@ -29,9 +29,9 @@ for secret in ("/database/ginhawa.db", "/app.py", "/data/products.json", "/logs/
 
 # catalog
 prods = c.get("/api/products").get_json()
-ok(len(prods) == 42 and {"id","name","price","images","colors","dimensions","stock"} <= set(prods[0]), "42 products in frontend shape")
+ok(len(prods) == 25 and {"id","name","price","images","colors","dimensions","stock"} <= set(prods[0]), "25 products in frontend shape")
 ok(len(c.get("/api/products?category=Tote").get_json()) > 0, "category filter")
-ok(len(c.get("/api/categories").get_json()) == 7, "7 categories")
+ok(len(c.get("/api/categories").get_json()) == 5, "5 categories")
 ok(set(c.get("/api/locations").get_json()) >= {"Batangas City", "Lipa City"}, "locations")
 ok(c.get("/api/content/faq").data.startswith(b"FREQUENTLY"), "txt content endpoint")
 
@@ -75,7 +75,7 @@ ok(len(c.get("/api/orders").get_json()) == 1, "order history")
 tiny_png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
 r = c.post("/api/reviews", json={"name": "Lea", "bagType": "Tote", "rating": 5, "text": "Great", "image": tiny_png})
 ok(r.status_code == 201 and (tmp / r.get_json()["image"]).exists(), "review saved with photo as a file (not base64)")
-ok(len(c.get("/api/reviews").get_json()) == 6, "reviews list (5 seed + 1)")
+ok(len(c.get("/api/reviews").get_json()) == 5, "reviews list (4 seed + 1)")
 ok(c.post("/api/reviews", json={"name": "", "rating": 0, "text": ""}).status_code == 400, "invalid review rejected")
 ok(c.post("/api/contact", json={"name": "Bo", "email": "bo@x.com", "message": "Hi\nthere"}).status_code == 201, "contact saved")
 ok("Bo <bo@x.com>" in (tmp / "logs" / "contact_messages.txt").read_text(), "contact .txt log line")

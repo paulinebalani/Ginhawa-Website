@@ -21,16 +21,6 @@
   },
   {
     "id": 5,
-    "name": "Satchel",
-    "image": "photos/satchelrbgcat.png"
-  },
-  {
-    "id": 6,
-    "name": "Hobo",
-    "image": "photos/hoborbgcat.png"
-  },
-  {
-    "id": 7,
     "name": "Duffel",
     "image": "photos/dufpopular.png"
   }

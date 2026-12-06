@@ -1,13 +1,13 @@
 [
   {
     "bag_type": "Backpack",
-    "price_range": "₱1,620 – ₱2,380",
+    "price_range": "₱1,760 – ₱2,380",
     "materials": "Waxed canvas with leather trim",
     "ideal_for": "Commuters, students, frequent travelers"
   },
   {
     "bag_type": "Tote",
-    "price_range": "₱1,750 – ₱2,480",
+    "price_range": "₱1,890 – ₱2,480",
     "materials": "Full-grain leather or leather-trimmed linen",
     "ideal_for": "Office use, everyday errands, new parents"
   },
@@ -19,21 +19,9 @@
   },
   {
     "bag_type": "Clutch",
-    "price_range": "₱1,190 – ₱1,580",
+    "price_range": "₱1,190 – ₱1,420",
     "materials": "Pebbled or satin-finished leather",
     "ideal_for": "Evening events, formal wear, light carry"
-  },
-  {
-    "bag_type": "Satchel",
-    "price_range": "₱2,540 – ₱3,260",
-    "materials": "Structured full-grain leather",
-    "ideal_for": "Professionals, desk-to-dinner days"
-  },
-  {
-    "bag_type": "Hobo",
-    "price_range": "₱1,850 – ₱2,380",
-    "materials": "Soft suede or unstructured leather",
-    "ideal_for": "Casual dressers, easy in-and-out access"
   },
   {
     "bag_type": "Duffel",

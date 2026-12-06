@@ -2319,11 +2319,14 @@ a.photo-credit:hover { color: var(--color-leather); }
   }
 }
 
-/* Tablet (portrait): taller banner so the portrait pictures are not cropped too much */
-@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
-  .hero { height: min(92vh, 125vw); }
+/* Portrait screens: banner height follows the screen width so the whole bag group (incl. Everyday Carry) stays in view */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero { height: max(78vh, 172vw); }
+}
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero { height: 140vw; }
   .hero-slide:nth-child(1) { background-position: center 30%; }
-  .hero-slide:nth-child(2) { background-position: center 38%; }
+  .hero-slide:nth-child(2) { background-position: center 40%; }
 }
 
 /* Wide & short screens (landscape): text on the left, the whole picture (no cropping) on the right */
@@ -2347,4 +2350,26 @@ a.photo-credit:hover { color: var(--color-leather); }
   .hero-copy { font-size: 15px; max-width: 32ch; margin-bottom: 12px; }
   .hero-actions { gap: 8px; }
   .hero-actions .btn { padding: 8px 12px; font-size: 15px; }
+}
+
+/* Photo credits (all screens): a small camera icon instead of the words */
+.photo-credit,
+a.photo-credit {
+  display: inline-block;
+  vertical-align: middle;
+  width: 26px;
+  height: 26px;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  text-decoration: none;
+  text-shadow: none;
+  border-radius: 50%;
+  background: rgba(24,18,13,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+  transition: background-color .2s var(--ease);
+}
+a.photo-credit:hover { background-color: rgba(24,18,13,.75); }
+.photo-credit-block { display: block; }
+@media (max-width: 1024px) {
+  .photo-credit-hero { right: 12px; bottom: 12px; }
 }

@@ -89,10 +89,10 @@ const CREDIT_LINKS = {
 function creditHTML(url, label, extraClass) {
   const cls = 'photo-credit' + (extraClass ? ' ' + extraClass : '');
   let clean = String(url || '').trim();
-  if (!clean) return `<span class="${cls}">${label}</span>`;
+  if (!clean) return `<span class="${cls}" title="${label}" aria-label="${label}">${label}</span>`;
   if (!/^https?:\/\//i.test(clean)) clean = 'https://' + clean;
   clean = clean.replace(/"/g, '%22').replace(/</g, '%3C').replace(/>/g, '%3E');
-  return `<a class="${cls}" href="${clean}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  return `<a class="${cls}" href="${clean}" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">${label}</a>`;
 }
 
 // A pool of real bag/leather-goods photos. The first image of each
@@ -205,7 +205,7 @@ const PRODUCTS = [
     images: imagesByIndex(8, 9, 12) },
 
   { id: 13, name: 'Summit Trail Backpack', brand: 'The North Face', category: 'Backpack', price: 1980, section: 'shop',
-    rating: 4.5, reviews: 62, stock: 5, dimensions: { h: 48, w: 30, d: 16 },
+    rating: 4.5, reviews: 62, stock: 10, dimensions: { h: 48, w: 30, d: 16 },
     colors: [{ name: 'Muted Violet', hex: '#6d4e93' }, { name: 'Olive', hex: '#6B6B4F' }],
     description: 'A hiking-inspired backpack with a padded hip belt and a hydration-sleeve pocket.',
     images: imagesByIndex(23, 10, 1) },
@@ -229,7 +229,7 @@ const PRODUCTS = [
     images: imagesByIndex(24, 25, 2) },
 
   { id: 17, name: 'Noir Envelope Clutch', brand: 'Ginhawá', category: 'Clutch', price: 1360, section: 'shop',
-    rating: 4.7, reviews: 51, stock: 0, dimensions: { h: 15, w: 26, d: 3 },
+    rating: 4.7, reviews: 51, stock: 10, dimensions: { h: 15, w: 26, d: 3 },
     colors: [{ name: 'Black', hex: '#1E1B18' }],
     description: 'A minimalist envelope clutch in matte black leather. Currently sold out — more arriving soon.',
     images: imagesByIndex(19, 17, 21) },

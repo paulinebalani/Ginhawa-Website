@@ -95,40 +95,8 @@
     "description": "A compact crossbody with an adjustable strap and just enough room for a phone, cards, and keys.",
     "images": [
       "photos/crossbodyrbgcat.png",
-      "photos/hoborbgcat.png",
-      "photos/satcheltan.png"
-    ]
-  },
-  {
-    "id": 4,
-    "name": "Vela Structured Satchel",
-    "brand": "Ferro & Co.",
-    "category": "Satchel",
-    "price": 3120,
-    "section": "featured",
-    "rating": 4.9,
-    "reviews": 97,
-    "stock": 6,
-    "dimensions": {
-      "h": 25,
-      "w": 33,
-      "d": 12
-    },
-    "colors": [
-      {
-        "name": "Cognac",
-        "hex": "#A8703E"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "Sharp, architectural lines and a detachable strap make this satchel equally at home on a desk or a shoulder.",
-    "images": [
-      "photos/satchelrbgcat.png",
-      "photos/daypackrbg.png",
-      "photos/dufrbg2.png"
+      "photos/crossbodyrbg4.png",
+      "photos/crossbodyrbg2.png"
     ]
   },
   {
@@ -161,7 +129,7 @@
     "images": [
       "photos/clutchrbgcat.png",
       "photos/toterbg1.png",
-      "photos/hoborbgcat.png"
+      "photos/clutchrbg4.png"
     ]
   },
   {
@@ -194,40 +162,7 @@
     "images": [
       "photos/dufrbg.png",
       "photos/saddlerbg1.png",
-      "photos/hoborbgcat.png"
-    ]
-  },
-  {
-    "id": 7,
-    "name": "Juno Slouch Hobo",
-    "brand": "Ferro & Co.",
-    "category": "Hobo",
-    "price": 2140,
-    "section": "new",
-    "badge": "New",
-    "rating": 4.4,
-    "reviews": 58,
-    "stock": 10,
-    "dimensions": {
-      "h": 26,
-      "w": 36,
-      "d": 11
-    },
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      },
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      }
-    ],
-    "description": "Soft, unstructured leather that slouches beautifully, with a wide top for easy in-and-out access.",
-    "images": [
-      "photos/hoborbgcat.png",
-      "photos/satcheltan.png",
-      "photos/crossbodyrbgcat.png"
+      "photos/dufrbg5.png"
     ]
   },
   {
@@ -292,7 +227,7 @@
     "description": "Our best-selling tote: an open top, flat base, and enough structure to hold its shape all day.",
     "images": [
       "photos/toterbg1.png",
-      "photos/hoborbgcat.png",
+      "photos/toterbg2.png",
       "photos/backpackrbg2.png"
     ]
   },
@@ -324,41 +259,8 @@
     "description": "A classic saddle-shaped crossbody with a flap closure and an antique brass buckle.",
     "images": [
       "photos/saddlerbg1.png",
-      "photos/hoborbgcat.png",
+      "photos/crossbodyrbg1.png",
       "photos/backpackrbg4.png"
-    ]
-  },
-  {
-    "id": 11,
-    "name": "Top-Handle Satchel",
-    "brand": "Ginhawá",
-    "category": "Satchel",
-    "price": 2980,
-    "was": 3400,
-    "section": "best",
-    "rating": 4.9,
-    "reviews": 118,
-    "stock": 3,
-    "dimensions": {
-      "h": 22,
-      "w": 28,
-      "d": 12
-    },
-    "colors": [
-      {
-        "name": "Coffee Brown",
-        "hex": "#492a13"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "A polished top-handle satchel with a fold-over flap and a hidden magnetic clasp.",
-    "images": [
-      "photos/satcheltan.png",
-      "photos/crossbodyrbgcat.png",
-      "photos/backpackrbg5.png"
     ]
   },
   {
@@ -402,7 +304,7 @@
     "section": "shop",
     "rating": 4.5,
     "reviews": 62,
-    "stock": 5,
+    "stock": 10,
     "dimensions": {
       "h": 48,
       "w": 30,
@@ -421,7 +323,7 @@
     "description": "A hiking-inspired backpack with a padded hip belt and a hydration-sleeve pocket.",
     "images": [
       "photos/backpackrbg1.png",
-      "photos/hoborbg2.png",
+      "photos/backpackrbg2.png",
       "photos/backpackrbgcat.png"
     ]
   },
@@ -487,7 +389,7 @@
     "description": "Wear it crossbody or as a belt bag — a hands-free way to carry the basics.",
     "images": [
       "photos/crossbodyrbg1.png",
-      "photos/hoborbg1.png",
+      "photos/crossbodyrbg4.png",
       "photos/toterbgcat.png"
     ]
   },
@@ -533,7 +435,7 @@
     "section": "shop",
     "rating": 4.7,
     "reviews": 51,
-    "stock": 0,
+    "stock": 10,
     "dimensions": {
       "h": 15,
       "w": 26,
@@ -548,106 +450,8 @@
     "description": "A minimalist envelope clutch in matte black leather. Currently sold out — more arriving soon.",
     "images": [
       "photos/clutchrbg3.png",
-      "photos/hoborbg3.png",
+      "photos/clutchrbg5.png",
       "photos/dufrbg6.png"
-    ]
-  },
-  {
-    "id": 18,
-    "name": "Corin Frame Satchel",
-    "brand": "Ginhawá",
-    "category": "Satchel",
-    "price": 2760,
-    "section": "shop",
-    "badge": "New",
-    "rating": 4.5,
-    "reviews": 18,
-    "stock": 11,
-    "dimensions": {
-      "h": 24,
-      "w": 30,
-      "d": 12
-    },
-    "colors": [
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      },
-      {
-        "name": "Cognac",
-        "hex": "#A8703E"
-      }
-    ],
-    "description": "A boxy frame satchel with a rigid silhouette and a slim detachable crossbody strap.",
-    "images": [
-      "photos/satchelrbg2.png",
-      "photos/toterbg7.png",
-      "photos/satchelrbgcat.png"
-    ]
-  },
-  {
-    "id": 19,
-    "name": "Willow Suede Hobo",
-    "brand": "Ferro & Co.",
-    "category": "Hobo",
-    "price": 2240,
-    "section": "shop",
-    "badge": "New",
-    "rating": 4.6,
-    "reviews": 27,
-    "stock": 7,
-    "dimensions": {
-      "h": 27,
-      "w": 37,
-      "d": 11
-    },
-    "colors": [
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      },
-      {
-        "name": "Stone",
-        "hex": "#B9AE9C"
-      }
-    ],
-    "description": "Buttery suede with a relaxed drape and a single slouchy shoulder strap.",
-    "images": [
-      "photos/hoborbg1.png",
-      "photos/toterbgcat.png",
-      "photos/clutchrbgcat.png"
-    ]
-  },
-  {
-    "id": 20,
-    "name": "Marne Soft Hobo",
-    "brand": "Northfield",
-    "category": "Hobo",
-    "price": 1990,
-    "section": "shop",
-    "rating": 4.4,
-    "reviews": 46,
-    "stock": 16,
-    "dimensions": {
-      "h": 26,
-      "w": 35,
-      "d": 10
-    },
-    "colors": [
-      {
-        "name": "Dark Goldenrod",
-        "hex": "#aa6408"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "An everyday hobo with a soft gusseted base that flexes to fit what you carry.",
-    "images": [
-      "photos/hoborbg2.png",
-      "photos/backpackrbgcat.png",
-      "photos/dufrbg.png"
     ]
   },
   {
@@ -745,37 +549,6 @@
     ]
   },
   {
-    "id": 24,
-    "name": "Cove Mini Backpack",
-    "brand": "Ferro & Co.",
-    "category": "Backpack",
-    "price": 1620,
-    "section": "shop",
-    "badge": "New",
-    "rating": 4.4,
-    "reviews": 19,
-    "stock": 15,
-    "dimensions": {
-      "h": 28,
-      "w": 22,
-      "d": 10
-    },
-    "colors": [
-      {
-        "name": "Dark Goldenrod",
-        "hex": "#84642d"
-      },
-      {
-        "name": "Burgundy",
-        "hex": "#6E2B2B"
-      }
-    ],
-    "description": "A compact, lightweight backpack with a zip-around pocket — just right for short days out.",
-    "images": [
-      "photos/backpackrbg5.png"
-    ]
-  },
-  {
     "id": 25,
     "name": "Basket Tote",
     "brand": "Ferro & Co.",
@@ -834,36 +607,6 @@
     "description": "A structured work tote with a full zip closure, a padded laptop pocket, and a trolley-strap sleeve.",
     "images": [
       "photos/toterbg2.png"
-    ]
-  },
-  {
-    "id": 27,
-    "name": "Isla Woven Tote",
-    "brand": "Ginhawá",
-    "category": "Tote",
-    "price": 1750,
-    "section": "shop",
-    "rating": 4.3,
-    "reviews": 36,
-    "stock": 18,
-    "dimensions": {
-      "h": 30,
-      "w": 38,
-      "d": 13
-    },
-    "colors": [
-      {
-        "name": "Ecru ",
-        "hex": "#cbb07a"
-      },
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      }
-    ],
-    "description": "A lightweight woven-leather tote with a breathable weave — made for warm days and weekend errands.",
-    "images": [
-      "photos/toterbg5.png"
     ]
   },
   {
@@ -928,36 +671,6 @@
     ]
   },
   {
-    "id": 30,
-    "name": "Pellicano Crossbody",
-    "brand": "Ferro & Co.",
-    "category": "Crossbody",
-    "price": 1460,
-    "section": "shop",
-    "rating": 4.4,
-    "reviews": 31,
-    "stock": 9,
-    "dimensions": {
-      "h": 17,
-      "w": 24,
-      "d": 7
-    },
-    "colors": [
-      {
-        "name": "Cognac",
-        "hex": "#A8703E"
-      },
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      }
-    ],
-    "description": "A classic flap-front crossbody with a magnetic closure and a slim back pocket for quick-grab items.",
-    "images": [
-      "photos/crossbodyrbg3.png"
-    ]
-  },
-  {
     "id": 31,
     "name": "Wristlet Clutch",
     "brand": "Ginhawá",
@@ -1019,219 +732,6 @@
     ]
   },
   {
-    "id": 33,
-    "name": "Gala Box Clutch",
-    "brand": "Ginhawá",
-    "category": "Clutch",
-    "price": 1580,
-    "section": "shop",
-    "rating": 4.7,
-    "reviews": 38,
-    "stock": 5,
-    "dimensions": {
-      "h": 11,
-      "w": 19,
-      "d": 6
-    },
-    "colors": [
-      {
-        "name": "Burgundy",
-        "hex": "#6E2B2B"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "A rigid box clutch with a polished frame and a hidden chain strap — made for formal evenings.",
-    "images": [
-      "photos/clutchrbg6.png"
-    ]
-  },
-  {
-    "id": 34,
-    "name": "Pembroke Messenger Satchel",
-    "brand": "Northfield",
-    "category": "Satchel",
-    "price": 2890,
-    "section": "shop",
-    "rating": 4.6,
-    "reviews": 41,
-    "stock": 9,
-    "dimensions": {
-      "h": 28,
-      "w": 36,
-      "d": 10
-    },
-    "colors": [
-      {
-        "name": "Chocolate Kisses",
-        "hex": "#3a1621"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "A roomy messenger-style satchel with twin buckle closures and a padded document compartment.",
-    "images": [
-      "photos/satchelrbg3.png"
-    ]
-  },
-  {
-    "id": 35,
-    "name": "Tessa Mini Satchel",
-    "brand": "Ginhawá",
-    "category": "Satchel",
-    "price": 2540,
-    "section": "shop",
-    "badge": "New",
-    "rating": 4.7,
-    "reviews": 20,
-    "stock": 7,
-    "dimensions": {
-      "h": 16,
-      "w": 22,
-      "d": 9
-    },
-    "colors": [
-      {
-        "name": "Burgundy",
-        "hex": "#6E2B2B"
-      },
-      {
-        "name": "Cognac",
-        "hex": "#A8703E"
-      }
-    ],
-    "description": "A petite top-handle satchel with a structured base and a detachable strap, sized for the essentials.",
-    "images": [
-      "photos/satchelrbg4.png"
-    ]
-  },
-  {
-    "id": 36,
-    "name": "Garnet Doctor Satchel",
-    "brand": "Ferro & Co.",
-    "category": "Satchel",
-    "price": 3260,
-    "was": 3650,
-    "section": "shop",
-    "rating": 4.9,
-    "reviews": 52,
-    "stock": 4,
-    "dimensions": {
-      "h": 26,
-      "w": 33,
-      "d": 14
-    },
-    "colors": [
-      {
-        "name": "Oxblood Depth",
-        "hex": "#640606"
-      },
-      {
-        "name": "Chestnut",
-        "hex": "#7A4B2B"
-      }
-    ],
-    "description": "A heritage-inspired doctor-style satchel with a wide frame opening and hand-set brass hardware.",
-    "images": [
-      "photos/satchelrbg5.png"
-    ]
-  },
-  {
-    "id": 37,
-    "name": "Lumen Crescent Hobo",
-    "brand": "CHARLES & KEITH",
-    "category": "Hobo",
-    "price": 2190,
-    "section": "shop",
-    "badge": "New",
-    "rating": 4.6,
-    "reviews": 23,
-    "stock": 10,
-    "dimensions": {
-      "h": 22,
-      "w": 32,
-      "d": 9
-    },
-    "colors": [
-      {
-        "name": "Deep Burgundy",
-        "hex": "#671524"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "A curved crescent-shaped hobo in smooth leather, with a magnetic top closure and a wide shoulder strap.",
-    "images": [
-      "photos/hoborbg3.png"
-    ]
-  },
-  {
-    "id": 38,
-    "name": "Fern Bucket Hobo",
-    "brand": "COACH",
-    "category": "Hobo",
-    "price": 1850,
-    "section": "shop",
-    "rating": 4.3,
-    "reviews": 34,
-    "stock": 13,
-    "dimensions": {
-      "h": 25,
-      "w": 23,
-      "d": 16
-    },
-    "colors": [
-      {
-        "name": "Dark Coffee",
-        "hex": "#3e2819"
-      },
-      {
-        "name": "Stone",
-        "hex": "#B9AE9C"
-      }
-    ],
-    "description": "A relaxed bucket-style hobo with a drawstring top and a removable inner zip pouch.",
-    "images": [
-      "photos/hoborbg4.png"
-    ]
-  },
-  {
-    "id": 39,
-    "name": "Calla Quilted Hobo",
-    "brand": "COACH",
-    "category": "Hobo",
-    "price": 2380,
-    "section": "shop",
-    "rating": 4.7,
-    "reviews": 39,
-    "stock": 6,
-    "dimensions": {
-      "h": 25,
-      "w": 34,
-      "d": 10
-    },
-    "colors": [
-      {
-        "name": "Deep Earth",
-        "hex": "#644026"
-      },
-      {
-        "name": "Black",
-        "hex": "#000000"
-      }
-    ],
-    "description": "Softly quilted leather with a slouchy shape and a chain-detailed strap — an easy statement piece.",
-    "images": [
-      "photos/hoborbg5.png"
-    ]
-  },
-  {
     "id": 40,
     "name": "Gym Duffel",
     "brand": "Northfield",
@@ -1290,37 +790,6 @@
     "description": "A classic barrel-shaped duffel in waxed canvas and leather, with a roomy main compartment and a padded handle.",
     "images": [
       "photos/dufrbg6.png"
-    ]
-  },
-  {
-    "id": 42,
-    "name": "Overnight Duffel",
-    "brand": "Ginhawá",
-    "category": "Duffel",
-    "price": 2980,
-    "was": 3300,
-    "section": "shop",
-    "rating": 4.8,
-    "reviews": 29,
-    "stock": 5,
-    "dimensions": {
-      "h": 32,
-      "w": 50,
-      "d": 22
-    },
-    "colors": [
-      {
-        "name": "Charcoal Brown",
-        "hex": "#292019"
-      },
-      {
-        "name": "Black",
-        "hex": "#1E1B18"
-      }
-    ],
-    "description": "An overnight duffel with a structured base, a zip-around opening, and a removable padded shoulder strap.",
-    "images": [
-      "photos/dufrbg7.png"
     ]
   }
 ]
