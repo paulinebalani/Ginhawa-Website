@@ -111,8 +111,6 @@
           <li><button class="cat-pill" data-category="Tote">Tote</button></li>
           <li><button class="cat-pill" data-category="Crossbody">Crossbody</button></li>
           <li><button class="cat-pill" data-category="Clutch">Clutch</button></li>
-          <li><button class="cat-pill" data-category="Satchel">Satchel</button></li>
-          <li><button class="cat-pill" data-category="Hobo">Hobo</button></li>
           <li><button class="cat-pill" data-category="Duffel">Duffel</button></li>
         </ul>
       </div>
@@ -187,6 +185,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
         </button>
         <div class="hero-dots" id="heroDots"></div>
+        <div class="photo-credit-row photo-credit-hero" id="heroCredit"></div>
       </section>
 
       <section class="section" id="featured">
@@ -217,26 +216,21 @@
       <section class="lifestyle" id="lifestyle">
         <div class="lifestyle-media">
           <div class="lifestyle-map" id="lifestyleMap">
-            <img class="lifestyle-map-img" id="lifestyleMapImg" src="photos/bagzzz.png" width="1536" height="1024" usemap="#lifestyleBags" alt="A collection of leather, canvas and nylon bags — tote, backpack, duffel, satchels, crossbody, hobo and clutch — styled on stone display blocks. Select a bag to shop its category." loading="lazy" />
+            <img class="lifestyle-map-img" id="lifestyleMapImg" src="photos/bagzzzz.png" width="1536" height="1024" usemap="#lifestyleBags" alt="A collection of leather, canvas and nylon bags — tote, backpack, duffel, crossbody and clutch — styled on stone display blocks. Select a bag to shop its category." loading="lazy" />
             <map name="lifestyleBags" id="lifestyleBagsMap">
-              <area shape="poly" coords="247,199,210,205,189,229,163,285,139,365,52,366,20,372,13,380,48,581,64,617,86,631,250,635,264,628,375,626,392,610,437,384,430,376,397,370,323,368,294,268,270,219" href="#shop" data-bag="tote" data-category="Tote" alt="Shop Tote bags" />
-              <area shape="poly" coords="808,205,706,188,684,134,663,122,644,127,604,174,510,165,495,172,476,211,476,244,486,255,478,283,481,304,490,316,480,474,474,488,484,498,485,527,504,549,574,555,587,562,604,557,730,561,797,545,809,469,828,423,809,326,806,273,820,250,820,239" href="#shop" data-bag="backpack" data-category="Backpack" alt="Shop Backpack bags" />
-              <area shape="poly" coords="804,422,791,454,779,516,778,597,785,605,911,614,922,620,988,620,999,635,1002,656,1030,667,1214,674,1241,665,1262,636,1274,593,1276,524,1268,460,1257,441,1256,422,1218,408,1147,404,1133,377,1116,371,1119,358,1112,336,1098,323,1084,286,1063,270,1027,265,988,286,957,329,935,377,919,389,843,388,822,398" href="#shop" data-bag="duffel" data-category="Duffel" alt="Shop Duffel bags" />
-              <area shape="poly" coords="1379,357,1349,383,1341,406,1315,407,1297,415,1289,426,1266,591,1279,608,1296,615,1502,635,1535,605,1518,435,1505,419,1473,412,1465,384,1439,356,1414,349" href="#shop" data-bag="satchel-tan" data-category="Satchel" alt="Shop Satchel bags" />
-              <area shape="poly" coords="390,798,331,743,327,673,311,641,276,634,274,618,255,606,185,598,125,617,118,626,122,643,95,648,76,661,65,692,0,796,0,814,15,842,31,854,108,866,194,866,280,860,289,851,288,821,317,818,337,801,360,821,373,822,388,812" href="#shop" data-bag="crossbody" data-category="Crossbody" alt="Shop Crossbody bags" />
-              <area shape="poly" coords="503,455,485,461,461,487,401,589,375,661,367,728,379,784,410,824,459,849,523,852,597,834,639,802,659,758,662,696,628,577,599,542,574,545,577,569,564,626,540,660,531,664,505,656,491,663,470,646,450,573,458,556,503,549,516,553,528,544,521,525,500,519,471,524,491,492,515,470,513,460" href="#shop" data-bag="hobo" data-category="Hobo" alt="Shop Hobo bags" />
-              <area shape="poly" coords="699,608,683,664,672,674,669,720,648,769,647,800,671,832,688,836,703,831,722,843,982,860,992,845,1012,836,1038,847,1072,851,1101,832,1102,813,1059,747,1046,703,1036,692,1019,622,1001,602,938,590,928,571,898,553,845,548,787,566,780,582,721,584" href="#shop" data-bag="satchel-red" data-category="Satchel" alt="Shop Satchel bags" />
-              <area shape="poly" coords="1140,829,1141,845,1156,867,1220,874,1474,878,1484,873,1493,850,1476,787,1455,761,1442,754,1432,731,1411,706,1369,690,1333,688,1318,681,1264,689,1237,701,1218,725,1180,752,1151,799" href="#shop" data-bag="clutch" data-category="Clutch" alt="Shop Clutch bags" />
+              <area shape="poly" coords="247,209,235,207,216,214,198,235,167,306,149,375,70,374,25,381,60,577,66,590,66,598,73,604,73,610,84,616,100,620,198,620,199,626,206,628,208,634,211,629,227,624,267,621,301,627,303,634,306,634,309,626,319,627,308,624,309,615,376,614,381,607,395,527,428,386,377,378,314,378,301,313,288,275,265,227" href="#shop" data-bag="tote" data-category="Tote" alt="Shop Tote bags" />
+              <area shape="poly" coords="801,209,694,195,689,170,673,142,664,135,647,138,620,170,612,187,510,181,502,184,499,196,489,211,488,245,498,249,498,257,488,282,492,285,491,303,501,304,502,314,493,403,491,475,487,479,485,489,493,491,494,524,507,533,507,538,699,548,732,548,789,538,795,484,808,439,818,421,798,331,792,268,808,243,806,222" href="#shop" data-bag="backpack" data-category="Backpack" alt="Shop Backpack bags" />
+              <area shape="poly" coords="816,425,802,460,791,520,793,618,797,632,807,638,807,643,1196,663,1220,662,1221,657,1237,656,1246,649,1252,639,1263,599,1265,543,1253,460,1246,452,1244,444,1246,429,1223,420,1205,420,1195,416,1132,415,1113,380,1101,337,1091,336,1075,295,1052,278,1042,275,1028,276,994,298,963,343,933,401,896,397,852,397,837,407,828,408" href="#shop" data-bag="duffel" data-category="Duffel" alt="Shop Duffel bags" />
+              <area shape="poly" coords="70,797,71,810,87,833,132,842,181,845,307,844,315,839,399,835,424,825,428,800,425,791,392,765,374,746,369,726,369,685,362,656,354,650,345,650,337,646,318,646,314,642,314,634,319,632,316,625,295,621,294,616,271,615,141,619,191,620,192,630,187,631,190,649,148,657,143,661,141,680,133,683,129,701,124,702,121,709,115,713,115,717,82,769" href="#shop" data-bag="crossbody" data-category="Crossbody" alt="Shop Crossbody bags" />
+              <area shape="poly" coords="1117,836,1118,851,1128,862,1308,873,1329,872,1332,875,1367,876,1381,875,1386,869,1435,868,1436,861,1444,851,1443,831,1438,828,1425,792,1418,781,1402,766,1401,759,1389,753,1385,741,1371,723,1350,710,1329,707,1328,703,1305,700,1303,704,1284,702,1283,691,1295,689,1295,686,1301,685,1306,678,1303,675,1285,673,1275,677,1279,696,1274,701,1249,700,1242,702,1241,705,1222,707,1207,715,1183,745,1176,746,1164,754,1137,789" href="#shop" data-bag="clutch" data-category="Clutch" alt="Shop Clutch bags" />
             </map>
             <img class="lifestyle-bag" data-bag="tote" src="photos/lifestyle/tote.webp" alt="" aria-hidden="true" style="left:1.367%;top:20.117%;width:26.628%;height:41.211%;" />
             <img class="lifestyle-bag" data-bag="backpack" src="photos/lifestyle/backpack.webp" alt="" aria-hidden="true" style="left:31.380%;top:12.695%;width:22.070%;height:41.504%;" />
             <img class="lifestyle-bag" data-bag="duffel" src="photos/lifestyle/duffel.webp" alt="" aria-hidden="true" style="left:51.172%;top:26.562%;width:31.445%;height:38.574%;" />
-            <img class="lifestyle-bag" data-bag="satchel-tan" src="photos/lifestyle/satchel-tan.webp" alt="" aria-hidden="true" style="left:82.943%;top:34.863%;width:16.536%;height:26.562%;" />
-            <img class="lifestyle-bag" data-bag="crossbody" src="photos/lifestyle/crossbody.webp" alt="" aria-hidden="true" style="left:0.521%;top:59.180%;width:24.414%;height:24.707%;" />
-            <img class="lifestyle-bag" data-bag="hobo" src="photos/lifestyle/hobo.webp" alt="" aria-hidden="true" style="left:24.414%;top:45.215%;width:18.229%;height:37.305%;" />
-            <img class="lifestyle-bag" data-bag="satchel-red" src="photos/lifestyle/satchel-red.webp" alt="" aria-hidden="true" style="left:42.643%;top:54.297%;width:28.711%;height:29.102%;" />
-            <img class="lifestyle-bag" data-bag="clutch" src="photos/lifestyle/clutch.webp" alt="" aria-hidden="true" style="left:74.740%;top:67.285%;width:22.005%;height:17.969%;" />
+            <img class="lifestyle-bag" data-bag="crossbody" src="photos/lifestyle/crossbody.webp" alt="" aria-hidden="true" style="left:4.557%;top:60.059%;width:23.372%;height:22.559%;" />
+            <img class="lifestyle-bag" data-bag="clutch" src="photos/lifestyle/clutch.webp" alt="" aria-hidden="true" style="left:72.721%;top:65.723%;width:21.354%;height:19.922%;" />
           </div>
+          <div class="photo-credit-row photo-credit-light" data-credit="lifestyleCollage"></div>
         </div>
         <div class="lifestyle-copy">
           <p class="hero-kicker">In the Wild</p>
@@ -583,6 +577,7 @@
       <div class="about-layout">
         <div class="about-media">
           <img src="photos/ourstory.png" alt="A model carrying a Ginhawá leather tote bag" loading="lazy" />
+          <div class="photo-credit-row" data-credit="ourStoryPhoto"></div>
         </div>
         <div class="about-copy">
           <p class="hero-kicker">Our Story</p>
@@ -601,8 +596,6 @@
             <ruby><rb>Tote</rb><rt>Cabas · French</rt></ruby>
             <ruby><rb>Crossbody</rb><rt>Bandolera · Spanish</rt></ruby>
             <ruby><rb>Clutch</rb><rt>Pochette · Italian</rt></ruby>
-            <ruby><rb>Satchel</rb><rt>Sacola · Portuguese</rt></ruby>
-            <ruby><rb>Hobo</rb><rt>호보백 · Korean</rt></ruby>
             <ruby><rb>Duffel</rb><rt>ダッフルバッグ · Japanese</rt></ruby>
           </div>
         </div>
@@ -615,6 +608,7 @@
               <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
             </button>
             <p class="audio-chime-sub">Press play for a soft music — a small pause before you carry on.</p>
+            <div class="photo-credit-row" data-credit="song" data-credit-label="Song credit"></div>
             <audio id="chimeAudio" src="Thousand years.mp3" preload="none"></audio>
           </div>
         </div>
@@ -698,6 +692,7 @@
           <div class="care-guide-frame">
             <iframe id="careVideoFrame" title="Ginhawá Bag Care Video" loading="lazy" allow="autoplay" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;style&gt;html,body{margin:0;height:100%;background:#000;}video{width:100%;height:100%;display:block;object-fit:contain;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;video id=&quot;careVideo&quot; src=&quot;bagvid.mp4&quot; muted autoplay loop playsinline controls&gt;&lt;/video&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
           </div>
+          <div class="photo-credit-row photo-credit-bar" data-credit="careVideo" data-credit-label="Video credit"></div>
         </article>
 
       </div>
@@ -759,13 +754,13 @@
           <tbody>
             <tr>
               <th scope="row">Backpack</th>
-              <td data-label="Price Range">₱1,620 – ₱2,380</td>
+              <td data-label="Price Range">₱1,760 – ₱2,380</td>
               <td data-label="Materials">Waxed canvas with leather trim</td>
               <td data-label="Ideal For">Commuters, students, frequent travelers</td>
             </tr>
             <tr>
               <th scope="row">Tote</th>
-              <td data-label="Price Range">₱1,750 – ₱2,480</td>
+              <td data-label="Price Range">₱1,890 – ₱2,480</td>
               <td data-label="Materials">Full-grain leather or leather-trimmed linen</td>
               <td data-label="Ideal For">Office use, everyday errands, new parents</td>
             </tr>
@@ -777,21 +772,9 @@
             </tr>
             <tr>
               <th scope="row">Clutch</th>
-              <td data-label="Price Range">₱1,190 – ₱1,580</td>
+              <td data-label="Price Range">₱1,190 – ₱1,420</td>
               <td data-label="Materials">Pebbled or satin-finished leather</td>
               <td data-label="Ideal For">Evening events, formal wear, light carry</td>
-            </tr>
-            <tr>
-              <th scope="row">Satchel</th>
-              <td data-label="Price Range">₱2,540 – ₱3,260</td>
-              <td data-label="Materials">Structured full-grain leather</td>
-              <td data-label="Ideal For">Professionals, desk-to-dinner days</td>
-            </tr>
-            <tr>
-              <th scope="row">Hobo</th>
-              <td data-label="Price Range">₱1,850 – ₱2,380</td>
-              <td data-label="Materials">Soft suede or unstructured leather</td>
-              <td data-label="Ideal For">Casual dressers, easy in-and-out access</td>
             </tr>
             <tr>
               <th scope="row">Duffel</th>
@@ -834,8 +817,6 @@
                 <option>Tote</option>
                 <option>Crossbody</option>
                 <option>Clutch</option>
-                <option>Satchel</option>
-                <option>Hobo</option>
                 <option>Duffel</option>
               </select>
             </div>

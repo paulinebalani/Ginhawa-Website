@@ -26,53 +26,103 @@
    Add or edit products here — every view reads from this array.
    ------------------------------------------------------------ */
 
+/* ============================================================
+   PHOTO / VIDEO / SONG CREDIT LINKS  —  PASTE YOUR PINTEREST LINKS HERE
+   ------------------------------------------------------------
+   HOW TO USE:
+   1. Put each link between the two quote marks '' on its line,
+      for example:   1: 'https://www.pinterest.com/pin/123456789/',
+   2. Save the file and refresh the page. That's all.
+   - A link that is left blank ('') still shows the credit label,
+     but it is not clickable until you paste a link in.
+   - The visitor only sees the short label (Photo credit / Video
+     credit / Song credit), never the full link. It opens in a new tab.
+   ============================================================ */
+
+// (A) Product photos — shown under the picture in the product details window.
+//     Each product has its own link. The number is the product ID.
+const PRODUCT_CREDIT_LINKS = {
+  1: 'https://ph.pinterest.com/pin/266486502948023582/',   // Alder Leather Tote
+  2: 'https://ph.pinterest.com/pin/266486502947974162/',   // Ladies' Backpack
+  3: 'https://ph.pinterest.com/pin/266486502948023641/',   // Sable Mini Crossbody
+  5: 'https://ph.pinterest.com/pin/266486502948023665/',   // Ember Evening Clutch
+  6: 'https://ph.pinterest.com/pin/266486502948023757/',   // Denali Weekend Duffel
+  8: 'https://ph.pinterest.com/pin/266486502947974160/',   // Birch Daypack
+  9: 'https://ph.pinterest.com/pin/266486502948023580/',   // Marlow Everyday Tote
+  10: 'https://ph.pinterest.com/pin/266486502948023643/',   // Reed Crossbody Saddle
+  12: 'https://ph.pinterest.com/pin/266486502948023758/',   // Otto Trail Duffel
+  13: 'https://ph.pinterest.com/pin/266486502947974164/',   // Summit Trail Backpack
+  14: 'https://ph.pinterest.com/pin/266486502948023583/',   // Linen Weekend Tote
+  15: 'https://ph.pinterest.com/pin/266486502948023639/',   // Leather Crossbody
+  16: 'https://ph.pinterest.com/pin/266486502948023667/',   // Opal Satin Clutch
+  17: 'https://ph.pinterest.com/pin/266486502948023664/',   // Noir Envelope Clutch
+  21: 'https://ph.pinterest.com/pin/266486502948023759/',   // Voyage Leather Duffel
+  22: 'https://ph.pinterest.com/pin/266486502947974161/',   // Harbor Roll-Top Backpack
+  23: 'https://ph.pinterest.com/pin/266486502947974163/',   // Leather Backpack
+  25: 'https://ph.pinterest.com/pin/266486502948023581/',   // Basket Tote
+  26: 'https://ph.pinterest.com/pin/266486502948023584/',   // Saturn Tote
+  28: 'https://ph.pinterest.com/pin/266486502948023640/',   // Codec Leather Crossbody
+  29: 'https://ph.pinterest.com/pin/266486502948023642/',   // Mini Loxley Crossbody
+  31: 'https://ph.pinterest.com/pin/266486502948023668/',   // Wristlet Clutch
+  32: 'https://ph.pinterest.com/pin/266486502948023666/',   // Dune Pouch Clutch
+  40: 'https://ph.pinterest.com/pin/266486502948023761/',   // Gym Duffel
+  41: 'https://ph.pinterest.com/pin/266486502948023760/',   // Tavern Barrel Duffel
+};
+
+// (B) Every other picture, the video and the song.
+const CREDIT_LINKS = {
+  heroSlide1: 'https://ph.pinterest.com/pin/266486502948024973/',        // Home banner, slide 1 (photos/hero2.png)
+  heroSlide2: 'https://ph.pinterest.com/pin/266486502948024970/',        // Home banner, slide 2 (photos/hero3.png)
+  heroSlide3: 'https://ph.pinterest.com/pin/266486502948024971/',        // Home banner, slide 3 (photos/hero1.png)
+  categoryBackpack: 'https://ph.pinterest.com/pin/266486502947974162/',  // Popular Categories tile: Backpack
+  categoryTote: 'https://ph.pinterest.com/pin/266486502948023582/',      // Popular Categories tile: Tote
+  categoryCrossbody: 'https://ph.pinterest.com/pin/266486502948023641/', // Popular Categories tile: Crossbody
+  categoryClutch: 'https://ph.pinterest.com/pin/266486502948023665/',    // Popular Categories tile: Clutch
+  categoryDuffel: 'https://ph.pinterest.com/pin/266486502948023759/',    // Popular Categories tile: Duffel
+  lifestyleCollage: 'https://ph.pinterest.com/pin/266486502948025086/',  // "Built for the day you actually have" bag picture (photos/bagzzzz.png)
+  ourStoryPhoto: 'https://ph.pinterest.com/pin/266486502948025085/',     // About page "Our Story" photo (photos/ourstory.png)
+  careVideo: 'https://www.youtube.com/watch?v=ZDURo0Gs174',         // Care Walkthrough video (bagvid.mp4)
+  song: 'https://www.youtube.com/watch?v=U1kiwmnP0Gk&list=RDU1kiwmnP0Gk&start_radio=1'               // "A Moment of Ginhawá" song (Thousand years.mp3)
+};
+
+// Builds the credit label. Shows a link (opens in a new tab) once a URL is pasted above.
+function creditHTML(url, label, extraClass) {
+  const cls = 'photo-credit' + (extraClass ? ' ' + extraClass : '');
+  let clean = String(url || '').trim();
+  if (!clean) return `<span class="${cls}">${label}</span>`;
+  if (!/^https?:\/\//i.test(clean)) clean = 'https://' + clean;
+  clean = clean.replace(/"/g, '%22').replace(/</g, '%3C').replace(/>/g, '%3E');
+  return `<a class="${cls}" href="${clean}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
 // A pool of real bag/leather-goods photos. The first image of each
 // product is its main photo (the only one shown on the product page).
 const IMAGE_POOL = [
   'photos/toterbgcat.png',
   'photos/backpackrbgcat.png',
   'photos/crossbodyrbgcat.png',
-  'photos/satchelrbgcat.png',
   'photos/clutchrbgcat.png',
   'photos/dufrbg.png',
-  'photos/hoborbgcat.png',
   'photos/daypackrbg.png',
   'photos/toterbg1.png',
   'photos/saddlerbg1.png',
-  'photos/satcheltan.png',
   'photos/dufrbg2.png',
-  'photos/hoborbgcat.png',
-  'photos/hoborbgcat.png',
-  'photos/crossbodyrbgcat.png',
   'photos/duffrbg3.png',
   'photos/backpackrbg2.png',
   'photos/backpackrbg4.png',
-  'photos/backpackrbg5.png',
   'photos/toterbg3.png',
   'photos/toterbg2.png',
-  'photos/toterbg5.png',
   'photos/crossbodyrbg4.png',
   'photos/crossbodyrbg2.png',
-  'photos/crossbodyrbg3.png',
   'photos/clutchrbg4.png',
   'photos/clutchrbg5.png',
   'photos/clutchrbg6.png',
   'photos/clutchrbg3.png',
-  'photos/satchelrbg3.png',
-  'photos/satchelrbg4.png',
-  'photos/satchelrbg5.png',
-  'photos/hoborbg3.png',
-  'photos/hoborbg4.png',
-  'photos/hoborbg5.png',
   'photos/dufrbg5.png',
   'photos/dufrbg6.png',
-  'photos/dufrbg7.png',
   'photos/crossbodyrbg1.png',
   'photos/backpackrbg1.png',
   'photos/clutchrbg2.png',
-  'photos/satchelrbg2.png',
-  'photos/hoborbg1.png',
-  'photos/hoborbg2.png',
   'photos/dufpopular.png',
   'photos/toterbg7.png'
 ];
@@ -104,127 +154,91 @@ const PRODUCTS = [
     rating: 4.8, reviews: 214, stock: 14, dimensions: { h: 32, w: 40, d: 14 },
     colors: [{ name: 'Seal Brown', hex: '#522509' }, { name: 'Black', hex: '#1E1B18' }, { name: 'Sand', hex: '#D9C7A8' }],
     description: 'A roomy, structured tote in full-grain leather with a magnetic top closure and an interior zip pocket for the essentials.',
-    images: pickImages(0) },
+    images: imagesByIndex(0, 3, 6) },
 
   { id: 2, name: "Ladies' Backpack", brand: 'Northfield', category: 'Backpack', price: 1890, section: 'featured',
     rating: 4.6, reviews: 168, stock: 20, dimensions: { h: 44, w: 30, d: 14 },
     colors: [{  name: 'Black', hex: '#1E1B18' }, { name: 'Olive', hex: '#6B6B4F'}],
     description: 'Waxed canvas and leather trim over a padded 15" laptop sleeve — built for the daily commute and everything after it.',
-    images: pickImages(1) },
+    images: imagesByIndex(1, 4, 7) },
 
   { id: 3, name: 'Sable Mini Crossbody', brand: 'Ginhawá', category: 'Crossbody', price: 1650, section: 'featured',
     rating: 4.7, reviews: 132, stock: 9, dimensions: { h: 16, w: 21, d: 6 },
     colors: [{ name: 'Deep Sea Green', hex: '#206c49' }, { name: 'Burgundy', hex: '#6E2B2B' }],
     description: 'A compact crossbody with an adjustable strap and just enough room for a phone, cards, and keys.',
-    images: pickImages(2) },
-
-  { id: 4, name: 'Vela Structured Satchel', brand: 'Ferro & Co.', category: 'Satchel', price: 3120, section: 'featured',
-    rating: 4.9, reviews: 97, stock: 6, dimensions: { h: 25, w: 33, d: 12 },
-    colors: [{ name: 'Cognac', hex: '#A8703E' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'Sharp, architectural lines and a detachable strap make this satchel equally at home on a desk or a shoulder.',
-    images: pickImages(3) },
+    images: imagesByIndex(2, 14, 15) },
 
   { id: 5, name: 'Ember Evening Clutch', brand: 'Ginhawá', category: 'Clutch', price: 1280, section: 'new', badge: 'New',
     rating: 4.5, reviews: 41, stock: 12, dimensions: { h: 15, w: 25, d: 3 },
     colors: [{ name: 'Burgundy', hex: '#6E2B2B' }, { name: 'Ivory', hex: '#EFE8DA' }],
     description: 'A slim envelope clutch with a slide-out wrist strap, finished in soft pebbled leather.',
-    images: pickImages(4) },
+    images: imagesByIndex(3, 6, 16) },
 
   { id: 6, name: 'Denali Weekend Duffel', brand: 'Northfield', category: 'Duffel', price: 2680, section: 'new', badge: 'New',
     rating: 4.7, reviews: 76, stock: 8, dimensions: { h: 33, w: 52, d: 24 },
     colors: [{ name: 'Stone', hex: '#B9AE9C' }, { name: 'Olive', hex: '#6B6B4F' }],
     description: 'Water-resistant canvas, reinforced base, and a trolley sleeve — sized for a long weekend away.',
-    images: pickImages(5) },
-
-  { id: 7, name: 'Juno Slouch Hobo', brand: 'Ferro & Co.', category: 'Hobo', price: 2140, section: 'new', badge: 'New',
-    rating: 4.4, reviews: 58, stock: 10, dimensions: { h: 26, w: 36, d: 11 },
-    colors: [{ name: 'Black', hex: '#1E1B18' }, { name: 'Chestnut', hex: '#7A4B2B' }],
-    description: 'Soft, unstructured leather that slouches beautifully, with a wide top for easy in-and-out access.',
-    images: pickImages(6) },
+    images: imagesByIndex(4, 7, 20) },
 
   { id: 8, name: 'Birch Daypack', brand: 'Northfield', category: 'Backpack', price: 1760, section: 'new', badge: 'New',
     rating: 4.6, reviews: 89, stock: 4, dimensions: { h: 40, w: 28, d: 13 },
     colors: [{ name: 'Sand', hex: '#D9C7A8' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'A lightweight daypack with a quick-access front pocket and breathable mesh straps.',
-    images: pickImages(7) },
+    images: imagesByIndex(5, 8, 9) },
 
   { id: 9, name: 'Marlow Everyday Tote', brand: 'Ginhawá', category: 'Tote', price: 2320, was: 2650, section: 'best',
     rating: 4.8, reviews: 301, stock: 17, dimensions: { h: 30, w: 38, d: 13 },
     colors: [{ name: 'Black', hex: '#1E1B18' }, { name: 'Cognac', hex: '#A8703E' }],
     description: 'Our best-selling tote: an open top, flat base, and enough structure to hold its shape all day.',
-    images: pickImages(8) },
+    images: imagesByIndex(6, 13, 10) },
 
   { id: 10, name: 'Reed Crossbody Saddle', brand: 'Ferro & Co.', category: 'Crossbody', price: 1540, section: 'best',
     rating: 4.6, reviews: 145, stock: 13, dimensions: { h: 17, w: 23, d: 8 },
     colors: [{ name: 'Chestnut', hex: '#7A4B2B' }, { name: 'Cognac', hex: '#A8703E' }],
     description: 'A classic saddle-shaped crossbody with a flap closure and an antique brass buckle.',
-    images: pickImages(9) },
-
-  { id: 11, name: 'Top-Handle Satchel', brand: 'Ginhawá', category: 'Satchel', price: 2980, was: 3400, section: 'best',
-    rating: 4.9, reviews: 118, stock: 3, dimensions: { h: 22, w: 28, d: 12 },
-    colors: [{ name: 'Coffee Brown', hex: '#492a13' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'A polished top-handle satchel with a fold-over flap and a hidden magnetic clasp.',
-    images: pickImages(10) },
+    images: imagesByIndex(7, 22, 11) },
 
   { id: 12, name: 'Otto Trail Duffel', brand: 'Northfield', category: 'Duffel', price: 2450, section: 'best',
     rating: 4.5, reviews: 84, stock: 11, dimensions: { h: 36, w: 55, d: 26 },
     colors: [{ name: 'Dark Plum', hex: '#3e1c2a' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'Rugged, weatherproof, and built around a wide U-shaped opening for fast packing.',
-    images: pickImages(11) },
+    images: imagesByIndex(8, 9, 12) },
 
   { id: 13, name: 'Summit Trail Backpack', brand: 'The North Face', category: 'Backpack', price: 1980, section: 'shop',
     rating: 4.5, reviews: 62, stock: 5, dimensions: { h: 48, w: 30, d: 16 },
     colors: [{ name: 'Muted Violet', hex: '#6d4e93' }, { name: 'Olive', hex: '#6B6B4F' }],
     description: 'A hiking-inspired backpack with a padded hip belt and a hydration-sleeve pocket.',
-    images: pickImages(39) },
+    images: imagesByIndex(23, 10, 1) },
 
   { id: 14, name: 'Linen Weekend Tote', brand: 'Ferro & Co.', category: 'Tote', price: 1890, section: 'shop', badge: 'New',
     rating: 4.4, reviews: 29, stock: 14, dimensions: { h: 34, w: 42, d: 14 },
     colors: [{ name: 'Ivory', hex: '#EFE8DA' }, { name: 'Sand', hex: '#D9C7A8' }],
     description: 'A soft linen-and-leather tote for easy weekends — light enough to fold flat when not in use.',
-    images: pickImages(19) },
+    images: imagesByIndex(12, 15, 18) },
 
   { id: 15, name: 'Leather Crossbody', brand: 'Ginhawá', category: 'Crossbody', price: 1180, section: 'shop', badge: 'New',
     rating: 4.3, reviews: 22, stock: 3, dimensions: { h: 12, w: 22, d: 7 },
     colors: [{ name: 'Cognac', hex: '#A8703E' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'Wear it crossbody or as a belt bag — a hands-free way to carry the basics.',
-    images: pickImages(38) },
+    images: imagesByIndex(22, 14, 0) },
 
   { id: 16, name: 'Opal Satin Clutch', brand: 'Ferro & Co.', category: 'Clutch', price: 1420, section: 'shop', badge: 'New',
     rating: 4.6, reviews: 33, stock: 9, dimensions: { h: 13, w: 22, d: 4 },
     colors: [{ name: 'Powder Blue', hex: '#aee6e9' }, { name: 'Burgundy', hex: '#6E2B2B' }],
     description: 'A satin-finished evening clutch with a slim gold frame closure.',
-    images: pickImages(40) },
+    images: imagesByIndex(24, 25, 2) },
 
   { id: 17, name: 'Noir Envelope Clutch', brand: 'Ginhawá', category: 'Clutch', price: 1360, section: 'shop',
     rating: 4.7, reviews: 51, stock: 0, dimensions: { h: 15, w: 26, d: 3 },
     colors: [{ name: 'Black', hex: '#1E1B18' }],
     description: 'A minimalist envelope clutch in matte black leather. Currently sold out — more arriving soon.',
-    images: pickImages(28) },
-
-  { id: 18, name: 'Corin Frame Satchel', brand: 'Ginhawá', category: 'Satchel', price: 2760, section: 'shop', badge: 'New',
-    rating: 4.5, reviews: 18, stock: 11, dimensions: { h: 24, w: 30, d: 12 },
-    colors: [{ name: 'Chestnut', hex: '#7A4B2B' }, { name: 'Cognac', hex: '#A8703E' }],
-    description: 'A boxy frame satchel with a rigid silhouette and a slim detachable crossbody strap.',
-    images: pickImages(41) },
-
-  { id: 19, name: 'Willow Suede Hobo', brand: 'Ferro & Co.', category: 'Hobo', price: 2240, section: 'shop', badge: 'New',
-    rating: 4.6, reviews: 27, stock: 7, dimensions: { h: 27, w: 37, d: 11 },
-    colors: [{ name: 'Chestnut', hex: '#7A4B2B' }, { name: 'Stone', hex: '#B9AE9C' }],
-    description: 'Buttery suede with a relaxed drape and a single slouchy shoulder strap.',
-    images: pickImages(42) },
-
-  { id: 20, name: 'Marne Soft Hobo', brand: 'Northfield', category: 'Hobo', price: 1990, section: 'shop',
-    rating: 4.4, reviews: 46, stock: 16, dimensions: { h: 26, w: 35, d: 10 },
-    colors: [{ name: 'Dark Goldenrod', hex: '#aa6408' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'An everyday hobo with a soft gusseted base that flexes to fit what you carry.',
-    images: pickImages(43) },
+    images: imagesByIndex(19, 17, 21) },
 
   { id: 21, name: 'Voyage Leather Duffel', brand: 'Ginhawá', category: 'Duffel', price: 3420, section: 'shop', badge: 'New',
     rating: 4.9, reviews: 15, stock: 6, dimensions: { h: 35, w: 55, d: 26 },
     colors: [{ name: 'Jacko Bean', hex: '#413529' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'Full-grain leather duffel with brass hardware and a removable shoulder strap — built to age well.',
-    images: pickImages(15) },
+    images: imagesByIndex(9, 12, 15) },
 
   /* ---- Additional styles: every category now carries exactly 6 bags ---- */
 
@@ -232,127 +246,62 @@ const PRODUCTS = [
     rating: 4.6, reviews: 24, stock: 12, dimensions: { h: 46, w: 30, d: 14 },
     colors: [{ name: 'Olive', hex: '#6B6B4F' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'A weatherproof roll-top backpack with an expandable main compartment and a padded 16\" laptop sleeve.',
-    images: imagesByIndex(16) },
+    images: imagesByIndex(10) },
 
   { id: 23, name: 'Leather Backpack', brand: 'Ginhawá', category: 'Backpack', price: 2380, section: 'shop',
     rating: 4.8, reviews: 63, stock: 8, dimensions: { h: 42, w: 29, d: 13 },
     colors: [{ name: 'Dark Sienna', hex: '#642020' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'Full-grain leather meets a clean, minimal silhouette — a polished backpack that works from the office to the weekend.',
-    images: imagesByIndex(17) },
-
-  { id: 24, name: 'Cove Mini Backpack', brand: 'Ferro & Co.', category: 'Backpack', price: 1620, section: 'shop', badge: 'New',
-    rating: 4.4, reviews: 19, stock: 15, dimensions: { h: 28, w: 22, d: 10 },
-    colors: [{ name: 'Dark Goldenrod', hex: '#84642d' }, { name: 'Burgundy', hex: '#6E2B2B' }],
-    description: 'A compact, lightweight backpack with a zip-around pocket — just right for short days out.',
-    images: imagesByIndex(18) },
+    images: imagesByIndex(11) },
 
   { id: 25, name: 'Basket Tote', brand: 'Ferro & Co.', category: 'Tote', price: 2090, section: 'shop',
     rating: 4.6, reviews: 57, stock: 13, dimensions: { h: 33, w: 40, d: 15 },
     colors: [{ name: 'Muted Gold', hex: '#d1ad65' }, { name: 'Sand', hex: '#D9C7A8' }],
     description: 'A relaxed leather market tote with sturdy rolled handles and a generous open main compartment.',
-    images: imagesByIndex(45) },
+    images: imagesByIndex(26) },
 
   { id: 26, name: 'Saturn Tote', brand: 'Northfield', category: 'Tote', price: 2260, section: 'shop', badge: 'New',
     rating: 4.5, reviews: 21, stock: 10, dimensions: { h: 29, w: 36, d: 12 },
     colors: [{ name: 'Saddle Brown', hex: '#5d2c08' }, { name: 'Stone', hex: '#B9AE9C' }],
     description: 'A structured work tote with a full zip closure, a padded laptop pocket, and a trolley-strap sleeve.',
-    images: imagesByIndex(20) },
-
-  { id: 27, name: 'Isla Woven Tote', brand: 'Ginhawá', category: 'Tote', price: 1750, section: 'shop',
-    rating: 4.3, reviews: 36, stock: 18, dimensions: { h: 30, w: 38, d: 13 },
-    colors: [{ name: 'Ecru ', hex: '#cbb07a' }, { name: 'Chestnut', hex: '#7A4B2B' }],
-    description: 'A lightweight woven-leather tote with a breathable weave — made for warm days and weekend errands.',
-    images: imagesByIndex(21) },
+    images: imagesByIndex(13) },
 
   { id: 28, name: 'Codec Leather Crossbody', brand: 'Ginhawá', category: 'Crossbody', price: 1290, section: 'shop', badge: 'New',
     rating: 4.5, reviews: 28, stock: 16, dimensions: { h: 19, w: 11, d: 4 },
     colors: [{ name: 'Saddle Brown', hex: '#5c3110' }, { name: 'Burgundy', hex: '#6E2B2B' }],
     description: 'A slim zip-top crossbody sized for a phone, cards, and keys, with an adjustable chain-and-leather strap.',
-    images: imagesByIndex(22) },
+    images: imagesByIndex(14) },
 
   { id: 29, name: 'Mini Loxley Crossbody', brand: 'Mini Loxley', category: 'Crossbody', price: 1720, section: 'shop',
     rating: 4.7, reviews: 44, stock: 7, dimensions: { h: 15, w: 20, d: 10 },
     colors: [{ name: 'Cocoa ', hex: '#8d673c' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'A boxy, padded crossbody with a quick-access top flap — a travel favorite for cameras and everyday gear.',
-    images: imagesByIndex(23) },
-
-  { id: 30, name: 'Pellicano Crossbody', brand: 'Ferro & Co.', category: 'Crossbody', price: 1460, section: 'shop',
-    rating: 4.4, reviews: 31, stock: 9, dimensions: { h: 17, w: 24, d: 7 },
-    colors: [{ name: 'Cognac', hex: '#A8703E' }, { name: 'Chestnut', hex: '#7A4B2B' }],
-    description: 'A classic flap-front crossbody with a magnetic closure and a slim back pocket for quick-grab items.',
-    images: imagesByIndex(24) },
+    images: imagesByIndex(15) },
 
   { id: 31, name: 'Wristlet Clutch', brand: 'Ginhawá', category: 'Clutch', price: 1190, section: 'shop', badge: 'New',
     rating: 4.4, reviews: 17, stock: 14, dimensions: { h: 12, w: 19, d: 3 },
     colors: [{ name: 'Burnt Sienna', hex: '#824326' }, { name: 'Black', hex: '#1E1B18' }],
     description: 'A zip-top wristlet clutch in soft leather, with a detachable wrist strap for easy day-to-night carry.',
-    images: imagesByIndex(25) },
+    images: imagesByIndex(16) },
 
   { id: 32, name: 'Dune Pouch Clutch', brand: 'Ferro & Co.', category: 'Clutch', price: 1330, section: 'shop',
     rating: 4.5, reviews: 26, stock: 11, dimensions: { h: 15, w: 24, d: 6 },
     colors: [{ name: 'Bistre', hex: '#3a2214' }, { name: 'Sand', hex: '#D9C7A8' }],
     description: 'A softly gathered pouch clutch in pebbled leather, finished with a gold drawstring-style clasp.',
-    images: imagesByIndex(26) },
-
-  { id: 33, name: 'Gala Box Clutch', brand: 'Ginhawá', category: 'Clutch', price: 1580, section: 'shop',
-    rating: 4.7, reviews: 38, stock: 5, dimensions: { h: 11, w: 19, d: 6 },
-    colors: [{ name: 'Burgundy', hex: '#6E2B2B' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'A rigid box clutch with a polished frame and a hidden chain strap — made for formal evenings.',
-    images: imagesByIndex(27) },
-
-  { id: 34, name: 'Pembroke Messenger Satchel', brand: 'Northfield', category: 'Satchel', price: 2890, section: 'shop',
-    rating: 4.6, reviews: 41, stock: 9, dimensions: { h: 28, w: 36, d: 10 },
-    colors: [{ name: 'Chocolate Kisses', hex: '#3a1621' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'A roomy messenger-style satchel with twin buckle closures and a padded document compartment.',
-    images: imagesByIndex(29) },
-
-  { id: 35, name: 'Tessa Mini Satchel', brand: 'Ginhawá', category: 'Satchel', price: 2540, section: 'shop', badge: 'New',
-    rating: 4.7, reviews: 20, stock: 7, dimensions: { h: 16, w: 22, d: 9 },
-    colors: [{ name: 'Burgundy', hex: '#6E2B2B' }, { name: 'Cognac', hex: '#A8703E' }],
-    description: 'A petite top-handle satchel with a structured base and a detachable strap, sized for the essentials.',
-    images: imagesByIndex(30) },
-
-  { id: 36, name: 'Garnet Doctor Satchel', brand: 'Ferro & Co.', category: 'Satchel', price: 3260, was: 3650, section: 'shop',
-    rating: 4.9, reviews: 52, stock: 4, dimensions: { h: 26, w: 33, d: 14 },
-    colors: [{ name: 'Oxblood Depth', hex: '#640606' }, { name: 'Chestnut', hex: '#7A4B2B' }],
-    description: 'A heritage-inspired doctor-style satchel with a wide frame opening and hand-set brass hardware.',
-    images: imagesByIndex(31) },
-
-  { id: 37, name: 'Lumen Crescent Hobo', brand: 'CHARLES & KEITH', category: 'Hobo', price: 2190, section: 'shop', badge: 'New',
-    rating: 4.6, reviews: 23, stock: 10, dimensions: { h: 22, w: 32, d: 9 },
-    colors: [{ name: 'Deep Burgundy', hex: '#671524' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'A curved crescent-shaped hobo in smooth leather, with a magnetic top closure and a wide shoulder strap.',
-    images: imagesByIndex(32) },
-
-  { id: 38, name: 'Fern Bucket Hobo', brand: 'COACH', category: 'Hobo', price: 1850, section: 'shop',
-    rating: 4.3, reviews: 34, stock: 13, dimensions: { h: 25, w: 23, d: 16 },
-    colors: [{ name: 'Dark Coffee', hex: '#3e2819' }, { name: 'Stone', hex: '#B9AE9C' }],
-    description: 'A relaxed bucket-style hobo with a drawstring top and a removable inner zip pouch.',
-    images: imagesByIndex(33) },
-
-  { id: 39, name: 'Calla Quilted Hobo', brand: 'COACH', category: 'Hobo', price: 2380, section: 'shop',
-    rating: 4.7, reviews: 39, stock: 6, dimensions: { h: 25, w: 34, d: 10 },
-    colors: [{ name: 'Deep Earth', hex: '#644026' }, { name: 'Black', hex: '#000000' }],
-    description: 'Softly quilted leather with a slouchy shape and a chain-detailed strap — an easy statement piece.',
-    images: imagesByIndex(34) },
+    images: imagesByIndex(17) },
 
   { id: 40, name: 'Gym Duffel', brand: 'Northfield', category: 'Duffel', price: 2290, section: 'shop',
     rating: 4.5, reviews: 48, stock: 15, dimensions: { h: 30, w: 50, d: 24 },
     colors: [{ name: 'Steel Blue', hex: '#3a4d7c' }, { name: 'Stone', hex: '#B9AE9C' }],
     description: 'A ventilated gym duffel with a separate shoe compartment and a wet-gear pocket.',
-    images: imagesByIndex(35) },
+    images: imagesByIndex(20) },
 
   { id: 41, name: 'Tavern Barrel Duffel', brand: 'Ferro & Co.', category: 'Duffel', price: 2790, section: 'shop', badge: 'New',
     rating: 4.6, reviews: 16, stock: 8, dimensions: { h: 30, w: 50, d: 27 },
     colors: [{ name: 'Chestnut', hex: '#7A4B2B' }, { name: 'Olive', hex: '#6B6B4F' }],
     description: 'A classic barrel-shaped duffel in waxed canvas and leather, with a roomy main compartment and a padded handle.',
-    images: imagesByIndex(36) },
+    images: imagesByIndex(21) },
 
-  { id: 42, name: 'Overnight Duffel', brand: 'Ginhawá', category: 'Duffel', price: 2980, was: 3300, section: 'shop',
-    rating: 4.8, reviews: 29, stock: 5, dimensions: { h: 32, w: 50, d: 22 },
-    colors: [{ name: 'Charcoal Brown', hex: '#292019' }, { name: 'Black', hex: '#1E1B18' }],
-    description: 'An overnight duffel with a structured base, a zip-around opening, and a removable padded shoulder strap.',
-    images: imagesByIndex(37) },
 ];
 
 // One representative image per category, for the homepage "Popular Categories" tiles
@@ -360,10 +309,8 @@ const CATEGORY_TILES = [
   { name: 'Backpack', img: IMAGE_POOL[1] },
   { name: 'Tote', img: IMAGE_POOL[0] },
   { name: 'Crossbody', img: IMAGE_POOL[2] },
-  { name: 'Clutch', img: IMAGE_POOL[4] },
-  { name: 'Satchel', img: IMAGE_POOL[3] },
-  { name: 'Hobo', img: IMAGE_POOL[6] },
-  { name: 'Duffel', img: IMAGE_POOL[44] },
+  { name: 'Clutch', img: IMAGE_POOL[3] },
+  { name: 'Duffel', img: IMAGE_POOL[25] },
 ];
 
 function getProductById(id) {
@@ -386,9 +333,6 @@ const DEFAULT_REVIEWS = [
   { id: 4, name: 'Priya M.', bagType: 'Crossbody', rating: 5,
     text: "The Sable Mini Crossbody is the perfect size for a night out — fits my phone, cards, and lipstick with zero bulk. Adjustable strap makes it easy to wear across my body or shoulder.",
     image: null, date: '2026-06-18T18:12:00.000Z' },
-  { id: 5, name: 'Leo T.', bagType: 'Satchel', rating: 3,
-    text: "Beautiful satchel and the hardware feels premium, but I found the detachable strap a touch short for crossbody wear. Comfortable as a top-handle bag though, and customer service was helpful.",
-    image: null, date: '2026-06-03T08:50:00.000Z' },
 ];
 
 /* ------------------------------------------------------------
@@ -1011,7 +955,10 @@ function renderModalBody() {
 
   body.innerHTML = `
     <div class="modal-gallery">
-      <div class="modal-gallery-main"><img src="${p.images[0]}" alt="${p.name}" id="modalMainImg" /></div>
+      <div class="modal-gallery-stack">
+        <div class="modal-gallery-main"><img src="${p.images[0]}" alt="${p.name}" id="modalMainImg" /></div>
+        ${creditHTML(PRODUCT_CREDIT_LINKS[p.id], 'Photo credit', 'photo-credit-block')}
+      </div>
     </div>
     <div class="modal-details">
       <p class="product-brand">${p.brand}</p>
@@ -1183,7 +1130,11 @@ function renderHome() {
         setCategoryFilter(cat.name);
         goTo('shop');
       });
-      categoryGrid.appendChild(el);
+      const item = document.createElement('div');
+      item.className = 'category-item';
+      item.appendChild(el);
+      item.insertAdjacentHTML('beforeend', creditHTML(CREDIT_LINKS['category' + cat.name], 'Photo credit', 'photo-credit-block'));
+      categoryGrid.appendChild(item);
     });
     categoryGrid.dataset.rendered = 'true';
   }
@@ -2277,6 +2228,32 @@ function initShippingInfoText() {
 }
 
 /* ------------------------------------------------------------
+   Photo / video / song credits (links are set at the top of this file)
+   ------------------------------------------------------------ */
+function initPhotoCredits() {
+  // Fixed credits placed in index.html with a data-credit="key" attribute
+  $$('[data-credit]').forEach((el) => {
+    el.innerHTML = creditHTML(CREDIT_LINKS[el.dataset.credit], el.dataset.creditLabel || 'Photo credit');
+  });
+
+  // Home banner: one credit that follows whichever slide is showing
+  const heroCredit = $('#heroCredit');
+  const slides = $$('.hero-slide');
+  if (!heroCredit || !slides.length) return;
+  let shown = -1;
+  function syncHeroCredit() {
+    let idx = slides.findIndex((s) => s.classList.contains('is-active'));
+    if (idx < 0) idx = 0;
+    if (idx === shown) return;
+    shown = idx;
+    heroCredit.innerHTML = creditHTML(CREDIT_LINKS['heroSlide' + (idx + 1)], 'Photo credit');
+  }
+  syncHeroCredit();
+  const observer = new MutationObserver(syncHeroCredit);
+  slides.forEach((s) => observer.observe(s, { attributes: true, attributeFilter: ['class'] }));
+}
+
+/* ------------------------------------------------------------
    SECTION 17: "A Moment of Ginhawá" audio chime toggle
    ------------------------------------------------------------ */
 function initChimeAudio() {
@@ -2826,6 +2803,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initCareVideoPlayback();
   initCheckoutLocationPicker();
   initLifestyleMap();
+  initPhotoCredits();
   renderHome();
   renderRoute();
   if (state.serverError) toast(state.serverError, 'error');

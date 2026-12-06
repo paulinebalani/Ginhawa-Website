@@ -2260,3 +2260,91 @@ body::before {
   background: var(--color-leather);
   vertical-align: baseline;
 }
+
+/* -------------------------------------------------------------
+   SECTION: Photo / video / song credits
+   (links are pasted at the top of Script.js)
+   ------------------------------------------------------------- */
+.photo-credit { font-size: 14px; line-height: 1.4; color: var(--color-ink-soft); }
+a.photo-credit { text-decoration: underline; text-underline-offset: 2px; }
+a.photo-credit:hover { color: var(--color-leather); }
+.photo-credit-block { display: block; width: fit-content; margin: 8px auto 0; }
+.photo-credit-row { margin: 8px 0 0; text-align: center; line-height: 1.4; }
+
+/* Product details window: credit sits right under the picture box */
+.modal-gallery-stack { width: 100%; }
+
+/* Popular Categories: each tile + its credit */
+.category-item .category-card { display: block; }
+
+/* Home banner: credit in the bottom-right corner, follows the active slide */
+.photo-credit-hero { position: absolute; right: 20px; bottom: 14px; margin: 0; z-index: 5; text-align: right; }
+.photo-credit-hero .photo-credit { color: rgba(255, 255, 255, .85); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.photo-credit-hero a.photo-credit:hover { color: #fff; }
+
+/* Lifestyle banner (dark background): credit under the bag picture */
+.lifestyle-media { flex-direction: column; justify-content: center; }
+.lifestyle-media .photo-credit-row { align-self: flex-end; }
+.photo-credit-light .photo-credit { color: rgba(255, 255, 255, .78); }
+.photo-credit-light a.photo-credit:hover { color: #fff; }
+
+/* Our Story photo */
+.about-media .photo-credit-row { text-align: center; }
+
+/* Care video: slim bar under the video */
+.photo-credit-bar { margin: 0; padding: 8px 14px; border-top: 1px solid var(--color-line); text-align: right; }
+
+/* Song: next to the play button */
+.audio-chime-row .photo-credit-row { margin: 0; flex-shrink: 0; white-space: nowrap; }
+/* =============================================================
+   Home banner — mobile & tablet only (1024px and below).
+   Desktop (1025px and up) keeps its original hero images/layout.
+   ============================================================= */
+@media (max-width: 1024px) {
+  /* New portrait pictures (override the inline desktop images) */
+  .hero-slide:nth-child(1) { background-image: url('photos/the_autumn_edit.png') !important; }
+  .hero-slide:nth-child(2) { background-image: url('photos/everyday_carry.png') !important; }
+  .hero-slide:nth-child(3) { background-image: url('photos/weekend_away.png') !important; }
+
+  /* Keep the top of the picture, so the bags stay in view below the text */
+  .hero-slide {
+    background-position: center top;
+    align-items: flex-start;
+  }
+  .hero-content { padding: 26px 18px 0; }
+
+  /* Darken the top (where the text sits) instead of the left side */
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(24,18,13,.70) 0%, rgba(24,18,13,.48) 34%, rgba(24,18,13,.06) 58%, rgba(24,18,13,0) 100%);
+  }
+}
+
+/* Tablet (portrait): taller banner so the portrait pictures are not cropped too much */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero { height: min(92vh, 125vw); }
+  .hero-slide:nth-child(1) { background-position: center 30%; }
+  .hero-slide:nth-child(2) { background-position: center 38%; }
+}
+
+/* Wide & short screens (landscape): text on the left, the whole picture (no cropping) on the right */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .hero-slide {
+    background-color: #2a2018;
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
+    align-items: center;
+  }
+  .hero-content { max-width: 52%; padding: 0 18px 0 68px; margin: 0; }
+  .hero-overlay { background: linear-gradient(90deg, rgba(24,18,13,.35) 0%, rgba(24,18,13,0) 50%); }
+}
+
+/* Phones: slightly smaller text so it fits above the bags */
+@media (max-width: 640px) {
+  .hero-content { padding: 18px 14px 0; }
+  .hero-kicker { font-size: 14px; margin-bottom: 6px; }
+  .hero h1 { font-size: 30px; max-width: 14ch; margin-bottom: 8px; }
+  .hero-copy { font-size: 15px; max-width: 32ch; margin-bottom: 12px; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { padding: 8px 12px; font-size: 15px; }
+}
