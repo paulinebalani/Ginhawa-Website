@@ -1277,6 +1277,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .order-status { font-size: 16px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--color-surface-muted); color: var(--color-leather); }
 .order-items-preview { font-size: 17px; color: var(--color-ink-soft); margin: 0 0 8px; }
 .order-total { font-weight: 700; }
+/* Cancel Order button on order cards (disabled once an order has shipped) */
+.order-cancel-btn { margin: 4px 0 8px; padding: 8px 14px; font-size: 16px; }
+.order-cancel-btn:disabled { opacity: .5; cursor: not-allowed; }
+.order-cancel-btn:disabled:hover { transform: none; border-color: var(--color-line); color: var(--color-ink); }
 
 /* Order History section inside My Account */
 .account-orders { max-width: 720px; margin: 0 auto; padding: 0 18px 72px; }

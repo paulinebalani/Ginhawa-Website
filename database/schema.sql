@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS orders (
   id               TEXT PRIMARY KEY,           -- e.g. MC12345678 (same format the frontend uses)
   user_id          INTEGER NOT NULL REFERENCES users(id),
   created_at       TEXT NOT NULL,
-  status           TEXT NOT NULL DEFAULT 'Confirmed',
+  status           TEXT NOT NULL DEFAULT 'Processing',   -- Processing | Shipped | Delivered | Cancelled
   subtotal         REAL NOT NULL,
   shipping         REAL NOT NULL,
   total            REAL NOT NULL,
@@ -89,6 +89,12 @@ CREATE TABLE IF NOT EXISTS order_items (
   color        TEXT NOT NULL DEFAULT '',
   qty          INTEGER NOT NULL CHECK (qty >= 1),
   unit_price   REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS cancelled_orders (
+  order_id     TEXT PRIMARY KEY REFERENCES orders(id) ON DELETE CASCADE,
+  cancelled_at TEXT NOT NULL,
+  cancelled_by TEXT NOT NULL                   -- 'customer:<email>' or 'admin'
 );
 
 CREATE TABLE IF NOT EXISTS reviews (
@@ -119,5 +125,6 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
 
 CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
 CREATE INDEX IF NOT EXISTS idx_orders_user       ON orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status     ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_order_items_order ON order_items(order_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_created   ON reviews(created_at);

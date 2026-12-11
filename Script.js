@@ -1087,9 +1087,9 @@ function renderRoute() {
     case 'shop': renderShop(); break;
     case 'cart': renderCart(); break;
     case 'wishlist': renderWishlist(); break;
-    case 'account': renderAccount(); break;
+    case 'account': renderAccount(); syncOrderStatuses(); break;
     case 'checkout': renderCheckoutEntry(); break;
-    case 'orders': renderOrders(); break;
+    case 'orders': renderOrders(); syncOrderStatuses(); break;
     case 'confirmation': renderConfirmationView(lastOrder); break;
     case 'reviews': renderReviews(); break;
     default: break;
@@ -1315,6 +1315,7 @@ function renderAccountOrders(user) {
       <p class="order-date">${new Date(order.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       <p class="order-items-preview">${order.items.reduce((sum, i) => sum + i.qty, 0)} item(s)</p>
       <p class="order-total">Total: ${formatPrice(order.total)}</p>
+      ${cancelOrderHtml(order)}
       <details class="order-details">
         <summary>View order details</summary>
         <div class="order-details-body">
@@ -1342,6 +1343,7 @@ function renderAccountOrders(user) {
         </div>
       </details>
     `;
+    bindOrderCancel(card, order);
     list.appendChild(card);
   });
 }
@@ -1371,9 +1373,65 @@ function renderOrders() {
       <p class="order-date">${new Date(order.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       <p class="order-items-preview">${previewNames}${more} · ${order.items.reduce((s, i) => s + i.qty, 0)} item(s)</p>
       <p class="order-total">Total: ${formatPrice(order.total)}</p>
+      ${cancelOrderHtml(order)}
     `;
+    bindOrderCancel(card, order);
     list.appendChild(card);
   });
+}
+
+// Cancel button for an order card: active while the order is Processing, disabled once it has
+// shipped (or been delivered), and not shown for orders that are already cancelled.
+function cancelOrderHtml(order) {
+  if (order.status === 'Cancelled') return '';
+  if (order.status === 'Processing') {
+    return `<button type="button" class="btn btn-ghost-dark order-cancel-btn" data-cancel-order="${order.id}">Cancel Order</button>`;
+  }
+  const why = order.status === 'Shipped'
+    ? 'This order has shipped and can no longer be cancelled.'
+    : 'This order can no longer be cancelled.';
+  return `<button type="button" class="btn btn-ghost-dark order-cancel-btn" disabled title="${why}">Cancel Order</button>`;
+}
+
+function bindOrderCancel(card, order) {
+  const btn = card.querySelector('[data-cancel-order]');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    if (!window.confirm(`Cancel order ${order.id}? This can't be undone.`)) return;
+    btn.disabled = true;
+    try {
+      const updated = await api(`/orders/${encodeURIComponent(order.id)}/cancel`, 'POST', {});
+      const idx = state.orders.findIndex((o) => o.id === updated.id);
+      if (idx > -1) state.orders[idx] = updated;
+      toast('Your order has been cancelled.', 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+      if (err.status === 401) {
+        state.user = null;
+        requireLoginOrRedirect('orders');
+        return;
+      }
+      try { state.orders = await api('/orders'); } catch (e) { /* keep what we have */ }
+    }
+    await refreshStock();
+    rerenderOrders();
+  });
+}
+
+function rerenderOrders() {
+  const user = getCurrentUser();
+  if (!user) return;
+  renderAccountOrders(user);
+  renderOrders();
+}
+
+// Statuses are changed by the store owner, so pick up any change when the customer opens
+// Order History or My Account.
+async function syncOrderStatuses() {
+  if (!getCurrentUser()) return;
+  const before = JSON.stringify(state.orders.map((o) => [o.id, o.status]));
+  try { state.orders = await api('/orders'); } catch (err) { return; }
+  if (JSON.stringify(state.orders.map((o) => [o.id, o.status])) !== before) rerenderOrders();
 }
 
 /* ------------------------------------------------------------

@@ -1,0 +1,21 @@
+GINHAWÁ — ORDER RECEIPT
+========================================
+Order:   MC67344589
+Date:    2026-12-11T05:35:44.589Z
+Status:  Processing
+Account: val@gmail.com
+
+SHIP TO
+  Val Maganda
+  San Pedro, Santo Tomas 4234
+  09637344265 | val@gmail.com
+  Method: standard
+
+ITEMS
+  1 x Denali Weekend Duffel (Stone) @ P2,680.00 = P2,680.00
+  1 x Marlow Everyday Tote (Black) @ P2,320.00 = P2,320.00
+
+Subtotal: P5,000.00
+Shipping: P0.00
+TOTAL:    P5,000.00
+Payment:  Cash on Delivery

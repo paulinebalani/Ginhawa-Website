@@ -81,6 +81,26 @@ def close_db(_exc):
         db.close()
 
 
+ORDER_STATUSES = ("Processing", "Shipped", "Delivered", "Cancelled")
+
+
+def upgrade_database():
+    """Bring an existing database up to date (safe to run on every start): adds the new tables and
+    turns the old 'Confirmed' status into 'Processing'. A brand-new database is built by init_db.py."""
+    if not DB_PATH.exists():
+        return
+    con = sqlite3.connect(DB_PATH)
+    try:
+        con.executescript((BASE_DIR / "database" / "schema.sql").read_text(encoding="utf-8"))
+        con.execute("UPDATE orders SET status='Processing' WHERE status='Confirmed'")
+        con.commit()
+    finally:
+        con.close()
+
+
+upgrade_database()
+
+
 def load_json(name):
     return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
@@ -454,7 +474,7 @@ def api_place_order(user):
                    ship_first_name, ship_last_name, ship_email, ship_phone, ship_city, ship_barangay, ship_zip,
                    payment_method, card_name, card_last4)
                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (order_id, user["id"], created, "Confirmed", subtotal, ship_cost, total, method,
+            (order_id, user["id"], created, "Processing", subtotal, ship_cost, total, method,
              fields["shipFirstName"], fields["shipLastName"], fields["shipEmail"], fields["shipPhone"],
              fields["shipCity"], fields["shipBarangay"], fields["shipZip"], pay_method, card_name, card_last4))
         db.executemany("INSERT INTO order_items (order_id, product_id, product_name, color, qty, unit_price) VALUES (?,?,?,?,?,?)",
@@ -478,6 +498,46 @@ def api_orders(user):
     db = get_db()
     rows = db.execute("SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC", (user["id"],)).fetchall()
     return jsonify([order_to_dict(db, r) for r in rows])
+
+
+def cancel_order(db, order_id, cancelled_by, allowed_from):
+    """Mark an order Cancelled, put its items back in stock and record the cancellation.
+    Only works while the order is still in one of the `allowed_from` statuses. Caller commits."""
+    marks = ",".join("?" * len(allowed_from))
+    cur = db.execute(f"UPDATE orders SET status='Cancelled' WHERE id=? AND status IN ({marks})",
+                     (order_id, *allowed_from))
+    if cur.rowcount == 0:
+        return False
+    for item in db.execute("SELECT product_id, qty FROM order_items WHERE order_id=?", (order_id,)).fetchall():
+        db.execute("UPDATE products SET stock = stock + ? WHERE id=?", (item["qty"], item["product_id"]))
+    db.execute("INSERT OR REPLACE INTO cancelled_orders (order_id, cancelled_at, cancelled_by) VALUES (?,?,?)",
+               (order_id, now_iso(), cancelled_by))
+    return True
+
+
+@app.post("/api/orders/<order_id>/cancel")
+@login_required
+def api_cancel_order(user, order_id):
+    """A customer may cancel their own order only while it is still Processing."""
+    db = get_db()
+    row = db.execute("SELECT * FROM orders WHERE id=? AND user_id=?", (order_id, user["id"])).fetchone()
+    if not row:
+        return err("Order not found.", 404)
+    if row["status"] != "Processing":
+        if row["status"] == "Cancelled":
+            return err("This order has already been cancelled.", 409, orderStatus=row["status"])
+        return err(f'This order is already {row["status"].lower()} and can no longer be cancelled.', 409,
+                   orderStatus=row["status"])
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        if not cancel_order(db, order_id, f'customer:{user["email"]}', ("Processing",)):
+            db.rollback()
+            return err("This order can no longer be cancelled.", 409)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return jsonify(order_to_dict(db, db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()))
 
 
 # ---------------------------------------------------------------- reviews
@@ -571,7 +631,7 @@ def api_newsletter():
 
 # ---------------------------------------------------------------- owner pages: /list  /reviews  /inventory
 import admin  # noqa: E402  (see admin.py)
-admin.register(app, get_db)
+admin.register(app, get_db, cancel_order, ORDER_STATUSES)
 
 
 # ---------------------------------------------------------------- frontend files (served untouched)
