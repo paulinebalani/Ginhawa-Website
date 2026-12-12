@@ -1,0 +1,22 @@
+GINHAWÁ — ORDER RECEIPT
+========================================
+Order:   MC57741083
+Date:    2026-12-12T06:42:21.083Z
+Status:  Processing
+Account: paulinebalani@gmail.com
+
+SHIP TO
+  Maam Nel Velasco
+  San Felix, Sto Tomas 4234
+  09911234567 | paulinebalani@gmail.com
+  Method: standard
+
+ITEMS
+  3 x Alder Leather Tote (Seal Brown) @ P2,480.00 = P7,440.00
+  1 x Ember Evening Clutch (Burgundy) @ P1,280.00 = P1,280.00
+  2 x Denali Weekend Duffel (Stone) @ P2,680.00 = P5,360.00
+
+Subtotal: P14,080.00
+Shipping: P0.00
+TOTAL:    P14,080.00
+Payment:  Cash on Delivery

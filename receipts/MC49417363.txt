@@ -1,0 +1,21 @@
+GINHAWÁ — ORDER RECEIPT
+========================================
+Order:   MC49417363
+Date:    2026-12-12T04:23:37.363Z
+Status:  Processing
+Account: paulinebalani@gmail.com
+
+SHIP TO
+  Precious Pauline Balani
+  San Isidro Sur, Santo Tomas 4234
+  09637344265 | paulinebalani@gmail.com
+  Method: express
+
+ITEMS
+  1 x Noir Envelope Clutch (Black) @ P1,360.00 = P1,360.00
+  1 x Opal Satin Clutch (Powder Blue) @ P1,420.00 = P1,420.00
+
+Subtotal: P2,780.00
+Shipping: P25.00
+TOTAL:    P2,805.00
+Payment:  Cash on Delivery

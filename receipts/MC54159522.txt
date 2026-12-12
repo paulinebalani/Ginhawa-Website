@@ -1,0 +1,20 @@
+GINHAWÁ — ORDER RECEIPT
+========================================
+Order:   MC54159522
+Date:    2026-12-12T05:42:39.522Z
+Status:  Processing
+Account: paulinebalani@gmail.com
+
+SHIP TO
+  Precious Pauline Balani
+  San Isidro Sur, Santo Tomas 4234
+  09637344265 | paulinebalani@gmail.com
+  Method: express
+
+ITEMS
+  1 x Birch Daypack (Sand) @ P1,760.00 = P1,760.00
+
+Subtotal: P1,760.00
+Shipping: P25.00
+TOTAL:    P1,785.00
+Payment:  Cash on Delivery

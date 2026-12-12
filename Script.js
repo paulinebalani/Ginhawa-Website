@@ -1310,7 +1310,7 @@ function renderAccountOrders(user) {
     card.innerHTML = `
       <div class="order-card-head">
         <h3>Order ${order.id}</h3>
-        <span class="order-status">${order.status}</span>
+        ${orderStatusBadge(order)}
       </div>
       <p class="order-date">${new Date(order.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       <p class="order-items-preview">${order.items.reduce((sum, i) => sum + i.qty, 0)} item(s)</p>
@@ -1368,7 +1368,7 @@ function renderOrders() {
     card.innerHTML = `
       <div class="order-card-head">
         <h3>Order ${order.id}</h3>
-        <span class="order-status">${order.status}</span>
+        ${orderStatusBadge(order)}
       </div>
       <p class="order-date">${new Date(order.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       <p class="order-items-preview">${previewNames}${more} · ${order.items.reduce((s, i) => s + i.qty, 0)} item(s)</p>
@@ -1378,6 +1378,12 @@ function renderOrders() {
     bindOrderCancel(card, order);
     list.appendChild(card);
   });
+}
+
+// Status badge for an order card; a delivered order is highlighted with a check mark.
+function orderStatusBadge(order) {
+  if (order.status === 'Delivered') return '<span class="order-status order-status-delivered">&#10003; Delivered</span>';
+  return `<span class="order-status">${order.status}</span>`;
 }
 
 // Cancel button for an order card: active while the order is Processing, disabled once it has
